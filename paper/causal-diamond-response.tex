@@ -1,0 +1,287 @@
+% Standalone source. Compile twice with pdflatex, or once with tectonic.
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Records without a gravitational clock and the modular charge of a causal diamond},pdfauthor={Masamichi Iizumi}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathfrak A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\curl}{\mathcal C}
+\newcommand{\Ein}{Q_{\mathrm{Ein}}}
+\newcommand{\dual}{Q_{\mathrm{dual}}}
+\newcommand{\corr}{H_{\mathrm{corr}}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\operatorname}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\title{Records without a gravitational clock\\[2pt] and the modular charge of a causal diamond}
+\author{Masamichi Iizumi}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a causal diamond be probed after ultraviolet obstructions prevent a null-cone clock from defining its proposed spectral window? We answer two versions of this question in linearized gravity. On a round null cap, smooth linear records have finite variance in the representation that diagonalizes the radiation cost. Commuting readouts with increasing angular and radial resolution distinguish $\exp[\Theta((sQ_*)^{3/4})]$ messages at a sharp cost cutoff $Q_*$ and dimensionless area $s$. For a round Minkowski diamond we then identify the vacuum modular generator of the free helicity-two curvature algebra in transverse-traceless canonical variables. Relative to the signed, fixed-volume quadratic Einstein charge it contains $(16\pi G R)^{-1}\ip{P}{\Delta^{-1}P}$. Omitting this term produces a nonzero commutator between the time derivative of an interior curvature and a spacelike exterior curvature. The calculation distinguishes a radiative state count, a geometric boost charge, and a modular generator. Recovering the area entropy from an observer constraint requires a further identification of the physical charge and the corner sector.
+\end{abstract}
+
+\section{Two questions raised by the null-cone construction}
+Chandrasekaran \cite{source} specifies a causal diamond by a maximum reading of a gravitational clock. On a round generator its normalized classical reading is $u=\int_\epsilon^1 e^{\Xi(v)}\dd v$, where $v$ is the area-radius coordinate and $\Xi$ is the integrated shear squared. The proposal averages the clock over the corner and uses
+\begin{equation}
+ P_{\D}=\mathbf 1_{[0,\ell(\D)]}(\widehat{\bar u}_*),\qquad
+ \mathcal H_{\D}=P_{\D}\mathcal H_\omega
+ \label{eq:source}
+\end{equation}
+in Eqs.~(5.1)--(5.2) of v1. Its Appendix D.3 bounds the radiative multiplicity at fixed area. Its Sec.~5.3 separately uses the relative boost at the corner in a trace. We use $c=1$ unless explicitly restored, $a=A/\ell_P^2$, and $s=a/4$ as in Eq.~(5.24) of v1.
+
+The November 26 analysis \cite{uv} identifies an operator-domain problem in \eqref{eq:source}. Its Theorems A and B concern the local ultraviolet roughness and the unregulated focusing form. In the Fock realization studied there, normal ordering leaves a domain obstruction (Theorem C), and the positive Wick clock form has zero regular part (Theorem D). Theorem G gives a separate angular obstruction to the Fock-normal-ordered cost. Nonimplementability at fixed sufficiently large radial cutoff is proved there; the all-radial-modes implementability question remains open. These distinctions matter because the same paper constructs a positive renormalized cost in another representation.
+
+We ask what can be measured given those obstructions. The first question concerns the data acquired by an apparatus. Which intervention can a window detect, and how many messages can a family of windows distinguish under a cost budget? The second concerns the evolution relative to which an observer can define an entropy. Which quadratic gravitational charge generates the modular flow of a round diamond? Jensen, Sorce and Speranza (JSS) leave the free-graviton calculation open in Sec.~4.3 of \cite{jss}. Hislop's geometric modular theorem \cite{hislop} supplies the flow on local curvatures. It gives a direct test of a proposed charge in metric variables. Both questions are posed without an external time parameter: evolution enters only through constrained exchanges between the apparatus and the field, in the spirit of the transactional description of open quantum dynamics in \cite{iizumi}.
+
+The two questions require different representations. Sections~\ref{sec:records}--\ref{sec:capacity} use the cost vacuum of a pinned null segment. Sections~\ref{sec:charge}--\ref{sec:boundary} use the Minkowski vacuum of the four-dimensional free curvature field. No unitary equivalence between these representations enters the argument. The main charge identity is Theorem~\ref{th:mod}; Corollary~\ref{th:fail} gives an interior--exterior measurement that detects the difference.
+
+\section{What a cap intervention measures}\label{sec:records}
+Fix $0<\epsilon<1$. For a single real polarization write $x$ for the pinned chiral field on $(\epsilon,1)$ and $y=(x'-x/v)/(2\sqrt v)$ for the linear focusing field. For real $\psi\in C_c^\infty(\epsilon,1)$ use Eq.~(12) of \cite{uv}:
+\begin{equation}
+ e_\psi=\sqrt v\,\psi'-\psi/\sqrt v,\qquad
+ Y_\psi=y(e_\psi)=-\tfrac12 x(\psi''),\qquad
+ \int_\epsilon^1 e_\psi v^{-3/2}\dd v=0 .
+ \label{eq:record}
+\end{equation}
+The last integrand is $(\psi/v)'$. It removes the fluctuating pinned amplitude exactly. In the single-pixel normalization $s_p$, the symplectic pairing of \cite[Lemma 4.1]{uv} is $\gamma(\chi,\psi)=(\pi/2s_p)\int\chi''\psi'\dd v$. Thus
+\begin{equation}
+ e^{i\lambda Y_\chi}Y_\psi e^{-i\lambda Y_\chi}
+ =Y_\psi-\lambda\gamma(\chi,\psi)\mathbf 1,\qquad
+ \gamma(\chi,\psi)=-\frac{\pi}{2s_p}\int\chi'''\psi\dd v .
+ \label{eq:shift}
+\end{equation}
+These identities can equally be written for bounded Weyl operators. Complete testing on an open interval detects the distributional support of $\chi'''$. A finite set of windows detects only the corresponding linear functionals. Disjoint radial windows commute. Interventions and readouts thus specify a region at the chosen resolution without assigning an affine clock reading to each run.
+
+\begin{proposition}[Records in the cost vacuum]\label{pr:var}
+Use the unit-normalized tensor harmonics and per-harmonic symplectic normalization of Eq.~(31) of \cite{uv}. In the representation of its Proposition 9.5 there is a constant $C_{\psi,\epsilon}<\infty$, independent of $j\ge2$, such that
+\begin{equation}
+ \op{Var}_{\omega_Q}Y(f,\psi)\le s^{-1} C_{\psi,\epsilon}\|f\|_{L^2(S^2)}^2
+ \label{eq:var}
+\end{equation}
+for every real square-integrable angular polarization profile $f$.
+\end{proposition}
+\begin{proof}
+Write $t_j^2=(j-1)(j+2)/2$ and
+\[
+ (Ax)(v)=x(v)/v-2v^{-2}\int_\epsilon^v x(t)\dd t,\qquad
+ Q_j[x]=\tfrac18\|x'\|^2+\tfrac14t_j^2\|Ax\|^2 .
+\]
+These are the Dirichlet forms of \cite[Lemma 9.2]{uv}. With $F_\psi=-v\psi''/2+\psi'-\psi/v$, integration by parts gives $Y_\psi(x)=\ip{F_\psi}{Ax}$. Write $Q_j=\ip{x}{h_jx}/2$, $\ell(x)=Y_\psi(x)$, and $J$ for the CCR map in this normalization. In canonical normal modes of a positive quadratic Hamiltonian the ground variance satisfies
+\begin{equation}
+ \op{Var}\ell\le \tfrac12
+    \sqrt{\ip{\ell}{h_j^{-1}\ell}\,\ip{J\ell}{h_jJ\ell}}.
+ \label{eq:direction}
+\end{equation}
+Indeed, the two factors are the sums of the same squared quadrature amplitudes with weights $\nu_i^{-1}$ and $\nu_i$. Cauchy--Schwarz gives the estimate, first on finite sums and then by exhaustion in the normal modes. The inverse-form norm has the variational bound $2\|F_\psi\|^2/t_j^2$. The CCR applied to $\ell$ gives $J\ell=\pm(8\pi^2/s)\psi'$, where the sign drops out. Consequently one may take
+\[
+ C_{\psi,\epsilon}=4\pi^2\|F_\psi\|
+ \sqrt{\|\psi'/v-2\psi/v^2\|^2+\|\psi''\|^2/4}.
+\]
+Here $t_j^2\ge2$. Both dual-form norms are finite on the full interval, so the normal-mode exhaustion has a summable variance bound. The state factorizes over harmonics. Parseval then extends the finite harmonic sums in the vacuum one-particle norm to all $f$ in the stated class. Regularity gives the self-adjoint field by the Weyl group.
+\end{proof}
+
+\section{How many messages can the records carry?}\label{sec:capacity}
+Work in the same cost representation and let $\widehat H_Q=\sum_i\nu_i b_i^\dagger b_i$. Prepare equiprobable states supported in $P_*=\mathbf1_{[0,Q_*]}(\widehat H_Q)$. A receiver measures a commuting family of records and decodes their joint outcomes. Write $M(X,\delta)$ for the maximum message count with mean error at most $\delta$, where $X=sQ_*$. The receiver may increase the number of windows with $X$. The cutoff is a resource restriction imposed on the preparations. Equation~\eqref{eq:source} selects states by the affine size of the geometry; an equivalence of the two projectors would require an additional theorem. By \cite[Theorems E--F and Proposition 9.5]{uv},
+\begin{equation}
+ \log\op{rank}P_* = c_F X^{3/4}(1+o(1)),\qquad
+ c_F=\tfrac43[(1-\epsilon^3)/(5760\pi^3)]^{1/4}.
+ \label{eq:count}
+\end{equation}
+This refines the upper bound in Eq.~(D.46c) of \cite{source}. The count and its coefficient in \eqref{eq:count} are inputs from \cite{uv}.
+
+\begin{theorem}[Readable exponent at a sharp cost cutoff]\label{th:code}
+At fixed $\epsilon$ and $0<\delta<1$, allow real tensor harmonics of both polarizations and disjoint smooth radial windows of variable resolution. Then
+$\log M(X,\delta)=\Theta_{\epsilon,\delta}(X^{3/4})$ as $X\to\infty$.
+\end{theorem}
+\begin{proof}
+For decoding effects $D_m$ and states $\rho_m\le P_*$, summing $\op{Tr}(\rho_mD_m)\le\op{Tr}(P_*D_m)$ gives $(1-\delta)M\le\op{rank}P_*$. This bound holds for any measurement.
+
+For the lower bound choose integers $k\le j\le2k$ and an interior radial interval containing $O(k)$ disjoint translates of $\psi_b(v)=\psi_0(k(v-v_b))$, with a fixed nonzero real bump $\psi_0$. Choose a fixed positive packing fraction. Orthogonal harmonics and disjoint radial windows give $m\asymp k^3$ commuting records. In \eqref{eq:direction}, $\|F_{\psi_b}\|=O(k^{3/2})$, $\|\psi_b''\|=O(k^{3/2})$, and $\|A\psi_b'\|=O(k^{1/2})$. Keeping $t_j\asymp k$ in that inequality bounds the variance of each normalized readout $\sqrt{s}\,Y_\psi/k$ by a constant independent of $k$.
+
+In each occupied cell displace the mean field by $x_b(v)=\pm Ls^{-1/2}\psi_0''(k(v-v_b))$, in its chosen harmonic. This displacement is a smooth allowed Weyl displacement: its radial integral is zero and its primitive has compact support. It shifts its normalized readout by $\mp (L/2)\int|\psi_0''|^2$. All other readout means are unchanged. Since $\int x_b=0$, $Ax_b$ vanishes beyond the same cell. Thus the classical costs add exactly over the chosen angular and radial labels. Each cell has $sQ_j[x_b]=O(L^2 k)$; the expectation of $s\widehat H_Q$ in the displaced vacuum is the sum of these quadratic costs.
+
+Choose binary words with relative Hamming distance at least $1/4$ and size $\exp(c_0m)$, for some $c_0>0$ (greedy deletion of Hamming balls suffices). A sign decision on a single readout has error $O(L^{-2})$ by the variance bound. Nearest-word decoding fails only if at least $m/8$ signs are wrong. Markov's inequality bounds this probability by $O(L^{-2})$ even with correlated readout noise. Fix $L$ so that this probability is below $\delta/2$.
+
+Finally choose $k=\lfloor c_\delta X^{1/4}\rfloor$, with $c_\delta>0$ small enough that every word has mean cost at most $(\delta/2)^2 Q_*$. The probability of leaving $P_*$ is then at most $(\delta/2)^2$. Normalized projection of each pure word changes its trace distance by at most $\delta/2$. The same decoder therefore meets the error target using states supported in $P_*$. This proves the lower bound without assuming a sharp energy for a coherent state.
+\end{proof}
+\begin{corollary}[Readouts within one angular cap]
+For every fixed positive-area open disk on $S^2$, the same exponent is attainable with angular profiles supported in that disk, provided the receiver can resolve subwindows of angular diameter $O(k^{-1})$.
+\end{corollary}
+\begin{proof}
+Pack $\asymp k^2$ disjoint subdisks in the fixed disk. In each choose a normalized smooth trace-free tensor profile $f_k=\nabla^c b_{cij}$, where $b$ is trace-free and symmetric in $ij$. Rescaling a fixed compact bump with nonzero divergence in a smooth local frame gives $\|b\|_2=O(k^{-1})$ and $\|\nabla f_k\|_2=O(k)$, uniformly in the cells. Integration by parts thus gives $\|f_k\|_{H^{-1}}=O(k^{-1})$. On trace-free tensors on the round sphere the Sobolev norms of orders $\pm1$ are equivalent to the harmonic norms with squared weights $t_j^{\pm2}$ ($j\ge2$). Apply \eqref{eq:direction} on the harmonic direct sum. Its inverse-form factor for $Y(f_k,\psi_b)$ is $O(k^3\|f_k\|_{H^{-1}}^2)=O(k)$; its second factor is $O(s^{-2}[k^3\|f_k\|_2^2+k\|f_k\|_{H^1}^2])=O(k^3/s^2)$. The normalized sign readout retains bounded variance. Use the preceding displacements multiplied by $f_k$. The angular quadratic cost is a squared norm of the spherical divergence, by the tensor harmonic identity of \cite[Lemma 9.1]{uv}. Both it and the radial derivative cost add over disjoint subdisks. The sign-code and spectral projection arguments now apply on $\asymp k^3$ cells, with constants depending on the disk. A fixed disk here has increasing internal resolution. Local support is required of the measurements. The exact spectral projection used in preparing the codewords is a global operation in this existence proof.
+\end{proof}
+
+At fixed $Q_*>0$ this gives $o(s)$ for the logarithm of the readable multiplicity. The numerical factor obtained by optimizing a coherent input channel does not determine the leading coefficient for arbitrary input states. This capacity also differs from a count of separately addressable one-bit detectors. For example, suppose $N$ spacelike separated double cones of radius $w\asymp R/\sqrt N$ are written by local unitaries on the Minkowski vacuum. For two equiprobable alternatives whose restrictions have trace distance $d$, Pinsker's inequality and the triangle inequality give mean vacuum relative entropy at least $d^2/2$. Longo's localized-state bound \cite{longo} then gives a mean energy of at least $\hbar c d^2/(4\pi w)$ per window. For regular unitaries in the translation-generator domain with a spacelike buffer, these energy increments add: for small $t$ the factors $U_j^\dagger\alpha_t(U_j)$ commute across distinct windows, equal the identity at $t=0$, and differentiation of their product gives the sum. A uniform total budget of order $Rc^4/G$ then implies $N=O(a^{2/3})$ for this writing procedure. Theorem~\ref{th:code} permits a decoder to read the entire list of outcomes jointly.
+
+\section{The modular charge of the free curvature net}\label{sec:charge}
+Let $\D_R$ be the causal development of the open ball $B_R$ on $t=0$ in four-dimensional Minkowski space. The local algebra $\A(\D_R)$ is generated by Weyl operators of the linearized curvature smeared by real compactly supported tests in $\D_R$. Use the positive-energy helicities $+2,-2$ in their Fock vacuum $\Omega$. The real field contains the two conjugate helicities. We exclude zero-momentum and Coulombic charges and independent edge degrees of freedom. The four-dimensional vacuum here and $\omega_Q$ in Sec.~\ref{sec:records} serve different purposes.
+
+Set $\kappa=(16\pi G)^{-1}$. On the entire Cauchy slice fix transverse-traceless (TT) data $h_{ij},P_{ij}=\partial_t h_{ij}/2$, with $\{h,P\}=\kappa^{-1}\Pi$ and $\Pi$ the full-space TT projector. Let $\Delta=\partial_i\partial_i$, $D=(-\Delta)^{1/2}$ and $(\curl T)_{ij}=\varepsilon_{iab}\partial_a T_{bj}$. On TT tensors $\curl$ is symmetric, preserves TT and satisfies $\curl^2=D^2$. Write $Z=\curl^{-1}P$. Inverse operators below use the decaying full-space prescription. A common test domain consists of smooth TT Fourier sections compactly supported away from zero. Its inverse Fourier transforms and their spatial derivatives decrease rapidly. These fields need not vanish on the sphere.
+
+Normalize the future conformal vector and its lapse by
+\begin{equation}
+ \xi_R=\frac{R^2-t^2-r^2}{2R}\partial_t-\frac{t}{R}x^i\partial_i,\qquad
+ N=N_R=\frac{R^2-r^2}{2R}.
+\end{equation}
+The normalization gives surface gravity one. The signed lapse continues through the sphere onto the complement. Specify the Einstein comparator by its reduced TT form
+\begin{equation}
+ \Ein=\kappa\int_{\R^3}N\left(\tfrac14|\nabla h|^2+|P|^2\right)\dd^3x .
+ \label{eq:ein}
+\end{equation}
+This fixes the comparison, including its continuation outside $B_R$. Its momentum block follows directly from the ADM kinetic term on the maximal background: the trace vanishes and the TT extrinsic curvature perturbation is $P$. The electric block is the gradient representative with fixed-volume subtraction. In the one-sided geometric comparison this subtraction uses the combination $(-A_2+2V_2/R)/(8\pi G)$, where subscripts denote coefficients of the second power of the perturbation parameter. The area and maximal-volume first variation in this normalization is discussed in \cite{jv}. The locality test below uses only the momentum block of \eqref{eq:ein}.
+
+\begin{theorem}[Modular generator in TT variables]\label{th:mod}
+For the vacuum pair $(\A(\D_R),\Omega)$ and the conventions above, the future conformal generator has classical quadratic form
+\begin{align}
+ \dual&=\kappa\int_{\R^3}N\left(\tfrac14|\nabla h|^2+|\nabla Z|^2\right)\dd^3x
+ \label{eq:dual}\\
+ &=\Ein+\frac{\kappa}{R}\ip{P}{\Delta^{-1}P}.\label{eq:improve}
+\end{align}
+Its vacuum-normalized Fock generator satisfies
+$-\log\Delta_{\D_R}=2\pi\widehat Q_{\rm dual}/\hbar$, where $\Delta_{\D_R}$ denotes the modular operator. The hat denotes the second quantization of the signed one-particle generator.
+\end{theorem}
+\begin{proof}
+\emph{The geometric generator.} The finite-helicity free massless net is conformally covariant in the vacuum representation \cite{hislop,lledo}. Hislop's double-cone modular theorem identifies $\Delta_{\D_R}^{it}$ with the unitary implementing the flow of $\xi_R$ at parameter $-2\pi t$. Its hypotheses hold for the field-strength net: the linearized self-dual and anti-self-dual Weyl spinors carry the helicities $\pm2$ and generate the real curvature algebra. At $t=0$ the conformal scale term vanishes. For the electric and magnetic parts $\E=D^2 h/2,\ \B=\curl P$, set $a_i=\partial_iN$ and $(a\times T)_{ij}=\varepsilon_{(i|ab}a_a T_{b|j)}$. The geometric action on Cauchy data is
+\begin{equation}
+ \dot\E=N\curl\B+2a\times\B,\qquad
+ \dot\B=-N\curl\E-2a\times\E .
+ \label{eq:local}
+\end{equation}
+The transport term follows from the vacuum Bianchi equations. The remaining term follows by acting with $\partial_i\xi^0=\partial_0\xi^i=a_i$ on the indices of the Weyl tensor, with $\B_{ij}=-\varepsilon_{iab}C_{0jab}/2$. Both fields and their independent initial data are included in this comparison.
+
+\emph{The quadratic form.} The curl identity for each divergence-free column $Z_{\cdot i}$ gives
+\begin{equation}
+ \int N(|\nabla Z|^2-|\curl Z|^2)\dd^3x
+   =\int (\partial_a\partial_bN)Z_{ai}Z_{bi}\dd^3x=-R^{-1}\|Z\|^2 .
+ \label{eq:curl}
+\end{equation}
+Indeed the integrand difference before weighting is $\partial_a(Z_{bi}\partial_b Z_{ai})$. Two integrations by parts have no boundary term on the full-space core. Since $\|Z\|^2=\ip{P}{D^{-2}P}$, this proves \eqref{eq:improve}. The sign is fixed by the negative Laplacian convention for $\Delta^{-1}$. The quarter-turn of electric--magnetic duality acts as $(h,P)\mapsto(2Z,-\curl h/2)$ \cite{ht}. It exchanges the two summands of \eqref{eq:dual}. It also maps the local curvature algebra to itself and fixes $\Omega$, so it commutes with the Tomita operator and the modular group. This symmetry selects the momentum block once the electric block and time-reversal parity are specified.
+
+\emph{Action on the fields.} Put $L_N=-\partial_i(N\partial_i)$. Hamilton's equations for \eqref{eq:improve} are
+\begin{equation}
+ \dot h=2\Pi(NP)-2D^{-2}P/R,\qquad
+ \dot P=-\tfrac12\Pi L_Nh .\label{eq:ham}
+\end{equation}
+For a TT field $T$, the projector identity
+\[
+ (\Pi L_NT)_{ij}=(L_NT)_{ij}+2\partial_{(i}(a^kT_{j)k})
+\]
+follows by taking the trace and divergence, using $\partial_i a_j=-\delta_{ij}/R$. The added symmetrized gradient has zero TT projection. Also $DND=L_N+1/R$ on scalar components, by differentiation in Fourier space. Multiplying \eqref{eq:ham} by $D^2/2$ and $\curl$ respectively gives \eqref{eq:local}. For example, its first equation expands to $ND^2P_{ij}-2a^k\partial_kP_{ij}+2a^k\partial_{(i}P_{j)k}$; the undifferentiated $P/R$ has canceled. This equality of Cauchy data determines the transformation of the on-shell spacetime curvature by uniqueness of free evolution.
+
+\emph{Operator identification.} In one-particle coordinates $u=D^{1/2}h/2+iD^{-1/2}P$, up to a constant normalization, \eqref{eq:ham} gives $\dot u=-ik_Ru$, where
+\begin{equation}
+ k_R=D^{-1/2}\Pi L_N\Pi D^{-1/2} .\label{eq:stone}
+\end{equation}
+Appendix~\ref{app:core} establishes that the restriction to the stated test sections has a unique self-adjoint closure. The infinitesimal conformal implementation on smooth representation vectors agrees weakly with this expression by \eqref{eq:local} and the inversion from $(\E,\B)$ to $(h,P)$ away from zero momentum. Smearing against the test sections therefore puts those vectors in the domain of the adjoint of \eqref{eq:stone} with the same action. Smooth representation vectors are a core for the conformal Stone generator. Essential self-adjointness identifies the generators. On Fock space $\widehat Q_{\rm dual}=\hbar\,\mathrm d\Gamma(\overline{k_R})$ fixes the vacuum. This also fixes the otherwise irrelevant additive scalar. The equality uses the global representation, where the same unitary acts on the commutant.
+\end{proof}
+
+
+\section{A locality test for the Einstein charge}\label{sec:boundary}
+The sign and normalization of the momentum block admit a check directly from the Einstein constraint. On a maximal slice take conformally flat initial metric $\gamma=(1+\alpha^2 u)^4\delta+O(\alpha^3)$ and TT extrinsic curvature $\alpha P+O(\alpha^2)$. The vacuum scalar constraint gives $\Delta u=-|P|^2/8$ with decay at infinity. At fixed coordinate sphere $A_2=4\int_{\partial B_R}u\,\mathrm dA$ and $V_2=6\int_{B_R}u\,\mathrm d^3x$. Since $N=0$, $\partial_nN=-1$ at the sphere and $\Delta N=-3/R$, Green's identity gives
+\begin{equation}
+ \frac{-A_2+2V_2/R}{8\pi G}
+   =\kappa\int_{B_R}N |P|^2\dd^3x .
+ \label{eq:fixed}
+\end{equation}
+The global Poisson solution for $u$ has dropped out of the one-sided expression. A second-order radial displacement of the sphere also cancels from the combination in \eqref{eq:fixed} by its background first variation. The potential in \eqref{eq:improve} is of a different kind: the inverse Laplacian acts on $P$ before forming its quadratic pairing.
+
+\begin{corollary}[Separated curvature test]\label{th:fail}
+Let $f,g$ be normalized smooth radial test functions about $0,d\,e_1$, respectively, supported in small balls strictly inside $B_R$ and its exterior, with disjoint closures. For $d>R$ and the signed comparator \eqref{eq:ein},
+\begin{equation}
+ [\dot{\E}^{\,\mathrm{Ein}}_{11}(f),\E_{11}(g)]
+    =-\frac{24 iG\hbar}{R d^5}\mathbf1 .
+ \label{eq:comm}
+\end{equation}
+Consequently this candidate infinitesimal flow cannot generate the modular automorphisms of $\A(\D_R)$ for any faithful normal state in the specified representation.
+\end{corollary}
+\begin{proof}
+Equations~\eqref{eq:local}--\eqref{eq:ham} give $\dot{\E}^{\,\mathrm{Ein}}=\dot{\E}^{\,\mathrm{dual}}+P/R$. The dual curvature variation is local and commutes with the exterior test. Away from coincidence the TT bracket, with $\Pi_{11,11}(k)=(1-k_1^2/|k|^2)^2/2$, gives
+\[
+ [P_{11}(x),\E_{11}(y)]=4\pi i G\hbar\,\partial_1^4\Delta^{-1}(x-y).
+\]
+The polynomial terms omitted here in Fourier space are contact terms. The kernel $\Delta^{-1}(z)=-1/(4\pi|z|)$ has fourth axial derivative $-6/(\pi d^5)$ at $de_1$. It is harmonic on the separated supports in each argument, so integration against the two radial tests preserves this value by the mean-value property. If an implementing group preserved the algebra, an evolved interior Weyl operator would commute with the exterior Weyl operator at every parameter value. Differentiating the Weyl symplectic pairing at zero gives \eqref{eq:comm}, which contradicts that requirement. This argument uses the smooth smeared field on its test domain and also applies directly to the bounded Weyl relations.
+\end{proof}
+
+\paragraph{Which boundary data enter?}
+Write $\corr=\dual-\Ein$. On the ball, \eqref{eq:curl} has the additional term $\int_{\partial B_R}|n^aZ_{ai}|^2\mathrm dA$. The complementary contribution cancels it for smooth full-space data. Restricting $P$ to the ball does not determine $Z$: a TT Hessian $\partial_i\partial_j\phi$ with $\Delta\phi=0$ lies in the kernel of curl there. This explains how the full modular generator may be represented using a nonlocal TT potential while its action on curvatures preserves both algebras. The familiar expression $K_{\rm in}-K_{\rm out}$ denotes a signed modular implementation. Separate density-matrix logarithms require a regulator or a split prescription for the type III algebras.
+
+One can realize the missing kernel variationally on the reduced phase space. With a global TT auxiliary tensor $U$ decaying at infinity and an observer momentum $q$, take the constraint
+\[
+ C_{\rm ext}=q+\Ein+\frac{\kappa}{R}
+       \int_{\R^3}\big(|\nabla U|^2-2U_{ij}P_{ij}\big)\dd^3x .
+\]
+Varying $U$ gives $-\Delta U=P$. Substitution gives $C_{\rm red}=q+\dual$, including its $P$ derivative. This supplies a quadratic model for a common constraint. Deriving that observer coupling from the unmodified gravitational action, or implementing its global elliptic solution by a causal apparatus, requires additional input. Chandrasekaran and Flanagan use a half-sided boost on a null algebra with edge variables \cite[Sec.~8.3]{cf}. Corollary~\ref{th:fail} tests the reduced full-space charge and the radiative curvature algebra specified here.
+
+\paragraph{An observer with positive energy.}
+A reduced observer model can describe an internal time reading using a covariant positive operator-valued measure (POVM). Embed the energy space $L^2(\R_+,\mathrm dq)$ by zero extension $J$ into $L^2(\R,\mathrm dq)$. With $\mathcal F$ the energy-to-time Fourier transform, the effects $E(B)=J^*\mathcal F^*\mathbf1_B\mathcal F J$ are normalized and translate covariantly under the observer energy. For a bounded field observable $b$ evolving by $\alpha_t$, the weak integral $\int E(\mathrm dt)\otimes\alpha_t(b)$ gives a relative observable. Covariance leaves it invariant under the joint shift that advances the field and shifts the event label by the same amount. Compression retains positivity and covariance; the projection-valued measure on the full line becomes a POVM on the half-line. This construction needs a specified observer translation and field automorphism. Corollary~\ref{th:fail} explains why inserting the unimproved charge in that last slot fails for the curvature algebra of the ball.
+
+
+\section{Entropy and the scope of the response}
+Three quantities enter comparisons at fixed radius. The first is the log rank of a radiation-cost spectral window. The second is the number of messages one can infer from a prescribed measurement. The third is an entropy assigned to a subregion algebra and a state. The first two are related by the decoder bound in Theorem~\ref{th:code}. An equality connecting either of them to the third would require specifying the state, the algebra and the trace or regulator.
+
+For the free graviton in a ball, Benedetti and Casini \cite{bc} use a gauge in which the spherical metric modes generate the same local observables as the gauge-invariant fields. Their vacuum calculation, also obtained with a mutual-information regulator, yields $-61/45$ multiplying $\log(R/\epsilon_{\rm UV})$. The mode count consists of two scalar radial families with $\ell=0,1$ removed. David and Mukherjee \cite{dm} instead evaluate a superselection-sector entropy for specified normal curvatures on the sphere. Our correction in \eqref{eq:improve} is a quadratic generator on the radiative phase space. For a concrete test choose a smooth nonzero TT tensor $S$ compactly supported in the interior and $P=-\Delta S$. Such $S$ can be constructed by applying the local differential operator with symbol $|k|^4\Pi(k)$ to a compact tensor test. Then $\corr=-\kappa\|\nabla S\|^2/R$, although all curvature data vanish near the sphere for compact interior initial data. This rules out interpreting $\corr$ as a functional solely of the boundary curvature. It supplies no separate additive term to the published logarithmic coefficient.
+
+The entropy of the observer algebra in JSS \cite{jss} agrees with generalized entropy under their assumptions on the common constraint and modular flow, to their stated order and up to a state-independent constant. Theorem~\ref{th:mod} determines which action that construction would have to reproduce on the free curvature sector of the flat round diamond. A physical identification also needs an observer, boundary conditions, and an entropy prescription. In the null-cone proposal the boost-weighted trace of Sec.~5.3 uses these ingredients differently. In particular, the $e^{-s}$ gluing weight in Eq.~(5.39a) of \cite{source} is not an occupation-number degeneracy of the cap.
+
+\paragraph{Conclusion.}
+The obstruction to a spectral clock leaves a regular algebra of linear readouts. In the cost representation these readouts recover the radiation-count exponent with a concrete decoding procedure. In the Minkowski representation an exterior curvature test isolates the term that a quadratic Einstein boost misses. Together the results specify what an operational replacement for Eq.~\eqref{eq:source} can accomplish, and the gravitational charge that an observer-based entropy proposal must implement in this sector. The nonlinear diamond Hilbert space and the microscopic origin of its area entropy remain open in this comparison.
+
+\appendix
+\section{Core of the signed one-particle generator}\label{app:core}
+Use the TT polarization bundle with $L^2(\R^3,\mathrm d^3k)$ norm for $u$. Write $p=|k|$. In Fourier variables $L_N=Rp^2/2+(p^2\Delta_k+2k\cdot\nabla_k)/(2R)$. The angular operator $A_\angle=-\Pi\Delta_{S^2}\Pi$ on smooth TT sections is nonnegative and elliptic on that bundle. It has a complete smooth eigenbasis with eigenvalues $\lambda\ge0$. The radial TT projection commutes with $p$ and radial derivatives. In one angular eigenspace \eqref{eq:stone} acts on $F(p)$ by
+\[
+ \frac1{2R}\left[p F''+3F'-\frac{\lambda+5/4}{p}F+R^2pF\right].
+\]
+Set $x=\sqrt p$ and carry the measure $p^2\dd p=2x^5\dd x$ to $\dd x$ by multiplying by $\sqrt2\,x^{5/2}$. The transformed expression is
+\begin{equation}
+ \frac1{8R}\left[\frac{\mathrm d^2}{\mathrm dx^2}
+       -\frac{4\lambda+35/4}{x^2}+4R^2x^2\right] .
+\end{equation}
+At zero, $4\lambda+35/4>3/4$ gives the limit-point case. At infinity the sign-reversed Schr\"odinger potential is bounded below by $-C(1+x^2)$, which suffices for the limit-point criterion \cite{rs}. Each radial operator is therefore essentially self-adjoint on $C_c^\infty(0,\infty)$. Finite angular sums of these radial cores form a core of the direct sum. This proves essential self-adjointness on the smooth Fourier sections used in the text. The signed operator has spectrum on both sides of zero. Its quantization is defined through its Stone generator, which also specifies the domain of the modular logarithm without defining sharp surface energy densities.
+
+\section{Numerical checks and reproducibility}
+The companion Python archive \texttt{graviton-modular-reproduction.zip} includes the scripts below. With NumPy installed, \texttt{python run\_checks.py} at the archive root runs the four checks. The reported discrepancies are in the dimensionless units and field normalizations used by the scripts.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.30\linewidth}p{.61\linewidth}@{}}
+\toprule
+Test & Result with the default inputs\\
+\midrule
+Weyl variation & 64 seeded sums of four TT waves, with sample points on both sides of the sphere. Maximum absolute deviations for $\dot{\E},\dot{\B}$ were below $1.5\times10^{-14}$; the exact values depend slightly on the floating-point platform. Omitting the momentum correction gave a largest electric discrepancy of $5.83$.\\[3pt]
+Weighted curl identity & A decaying TT packet on a $40^3$ Fourier grid gave the left-to-right ratio of \eqref{eq:curl} equal to $1.000000000380$ for $R=0.8,1.7,3.2$.\\[3pt]
+Separated smears & Spherical averaging of the fourth derivative kernel gave $-1.6903110665$ for $(R,d)=(1,1.7)$ and $-0.0441213885$ for $(1.9,3.1)$, in units of $iG\hbar$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first test forms the four-dimensional Weyl variation independently of the projected Hamilton equations. The second differentiates a TT packet on a Fourier grid. The last checks the smearing of the analytic kernel, so it tests the distance law and angular averaging with that kernel as input. The scripts are \texttt{verify\_weyl\_flow.py} and \texttt{verify\_quadratic\_charge.py} in \texttt{experiments/}. The same archive includes supplemental maximal-slice and York-lapse tests on polynomial plane-wave backgrounds. The representation and capacity statements in the text follow from their analytic proofs.
+
+\clearpage
+\begin{thebibliography}{13}
+\raggedright
+\bibitem{source} V. Chandrasekaran, \emph{An algebraic quantization of gravity from the null cone}, \href{https://arxiv.org/abs/2611.34924v1}{arXiv:2611.34924v1} (2026).
+\bibitem{uv} Anonymous, \emph{Ultraviolet obstructions to gravitational clocks in null-cone quantum gravity}, version 0.1.0-candidate, November 26, 2026. \href{https://doi.org/10.5281/zenodo.24563185}{doi:10.5281/zenodo.24563185}. Equation and theorem numbers refer to the accompanying \texttt{uv-obstructions.md}.
+\bibitem{jss} K. Jensen, J. Sorce and A. J. Speranza, \emph{Generalized entropy for general subregions in quantum gravity}, JHEP \textbf{12}, 020 (2023), \href{https://arxiv.org/abs/2306.01837}{arXiv:2306.01837}.
+\bibitem{hislop} P. D. Hislop, \emph{Conformal covariance, modular structure, and duality for local algebras in free massless quantum field theories}, Ann. Phys. \textbf{185}, 193--230 (1988). \href{https://doi.org/10.1016/0003-4916(88)90044-9}{doi:10.1016/0003-4916(88)90044-9}.
+\bibitem{lledo} F. Lled\'o, \emph{Conformal covariance of massless free nets}, Rev. Math. Phys. \textbf{13}, 1135--1162 (2001), \href{https://arxiv.org/abs/math-ph/0006018}{arXiv:math-ph/0006018}.
+\bibitem{longo} R. Longo, \emph{A Bekenstein-type bound in QFT}, Commun. Math. Phys. (2025). \href{https://doi.org/10.1007/s00220-025-05261-1}{doi:10.1007/s00220-025-05261-1}, \href{https://arxiv.org/abs/2409.14408}{arXiv:2409.14408}.
+\bibitem{jv} T. Jacobson and M. R. Visser, \emph{Gravitational thermodynamics of causal diamonds in (A)dS}, SciPost Phys. \textbf{7}, 079 (2019), \href{https://arxiv.org/abs/1812.01596}{arXiv:1812.01596}.
+\bibitem{ht} M. Henneaux and C. Teitelboim, \emph{Duality in linearized gravity}, Phys. Rev. D \textbf{71}, 024018 (2005), \href{https://arxiv.org/abs/gr-qc/0408101}{arXiv:gr-qc/0408101}.
+\bibitem{cf} V. Chandrasekaran and \'E. \'E. Flanagan, \emph{Subregion algebras in classical and quantum gravity}, \href{https://arxiv.org/abs/2601.07915}{arXiv:2601.07915} (2026).
+\bibitem{bc} V. Benedetti and H. Casini, \emph{Entanglement entropy of linearized gravitons in a sphere}, Phys. Rev. D \textbf{101}, 045004 (2020), \href{https://arxiv.org/abs/1908.01800}{arXiv:1908.01800}.
+\bibitem{dm} J. R. David and J. Mukherjee, \emph{Entanglement entropy of gravitational edge modes}, \href{https://arxiv.org/abs/2201.06043}{arXiv:2201.06043} (2022).
+\bibitem{iizumi} M. Iizumi, \emph{Transactional relaxation constraints for open quantum dynamics: a discrete framework encompassing the Markovian spectral bound}, J. Phys. A: Math. Theor. (2026), \href{https://doi.org/10.1088/1751-8121/ae85e9}{doi:10.1088/1751-8121/ae85e9}.
+\bibitem{rs} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness}, Academic Press (1975), Sec.~X.1.
+\end{thebibliography}
+\end{document}
