@@ -1,0 +1,41 @@
+% Editable two-panel geometry. Lengths in the lapse panel are in units of R.
+\begin{tikzpicture}[>=Stealth,font=\small,line join=round,line cap=round]
+\definecolor{inkblue}{RGB}{32,91,143}
+\definecolor{warm}{RGB}{160,69,26}
+\begin{scope}[x=1cm,y=1cm]
+  \node[anchor=west,font=\bfseries\small] at (-5.25,2.27) {(a)\quad The ball and the two probes};
+  \fill[inkblue!5] (-2.35,0) -- (0,1.55) -- (2.35,0) -- (0,-1.55) -- cycle;
+  \fill[inkblue!13] (0,0) ellipse (2.35 and .39);
+  \draw[inkblue!60] (-2.35,0) arc[start angle=180,end angle=360,x radius=2.35,y radius=.39];
+  \draw[inkblue!60,dashed] (2.35,0) arc[start angle=0,end angle=180,x radius=2.35,y radius=.39];
+  \draw[inkblue,thick] (-2.35,0) -- (0,1.55) -- (2.35,0) -- (0,-1.55) -- cycle;
+  \draw[->,gray!80] (0,-1.70)--(0,1.83) node[right=3pt,black] {$t$};
+  \draw[->,gray!80] (-3.1,0)--(4.45,0) node[right,black] {$x_n$};
+  \node[inkblue] at (-.97,.59) {$\mathcal D_R$};
+  \node[inkblue] at (-1.05,-.20) {$B_R$};
+  \filldraw[fill=inkblue!22,draw=inkblue,thick] (1.83,0) circle (.15);
+  \filldraw[fill=warm!18,draw=warm,thick] (2.86,0) circle (.15);
+  \fill (2.35,0) circle (.037);
+  \node[above] at (1.77,.15) {$f_d$};
+  \node[above] at (2.92,.15) {$g_d$};
+  \draw[gray] (1.83,-.20)--(1.83,-.65) (2.86,-.20)--(2.86,-.65);
+  \draw[<->] (1.83,-.55)--(2.86,-.55) node[midway,below] {$d$};
+  \node[anchor=west] at (3.04,.72) {$p=Rn$};
+  \draw[gray] (3.02,.57)--(2.39,.06);
+\end{scope}
+\begin{scope}[shift={(-3.1,-4.17)},x=3.10cm,y=1.38cm]
+  \node[anchor=west,font=\bfseries\small] at (-.69,1.36) {(b)\quad Lapse on the central slice};
+  \draw[->,gray!80] (-.06,0)--(1.84,0) node[pos=.93,above=3pt,black] {$r/R$};
+  \draw[->,gray!80] (0,-1.12)--(0,.92) node[pos=.93,left=2pt,black] {$N/R$};
+  \draw[gray,densely dotted] (1,-.95)--(1,.82);
+  \draw[inkblue,thick,domain=0:1.70,samples=70] plot (\x,{(1-\x*\x)/2});
+  \draw[black,dash pattern=on .6pt off 2.0pt,thick,domain=1.002:1.70,samples=80]
+    plot (\x,{(1-\x*\x)/2+1.35*(\x-1)*(\x-1)*exp(-.18/(\x-1))});
+  \draw[warm,dashed,thick,domain=1:1.70,samples=60] plot (\x,{(\x*\x-1)/2});
+  \node[below left] at (1,0) {$1$};
+  \node[left] at (0,.50) {$\tfrac12$};
+  \draw[inkblue,thick] (1.95,.51)--(2.12,.51) node[right,black] {$N_R$};
+  \draw[black,dash pattern=on .6pt off 2.0pt,thick] (1.95,.12)--(2.12,.12) node[right] {$\widetilde N$ (smooth)};
+  \draw[warm,dashed,thick] (1.95,-.27)--(2.12,-.27) node[right,black] {$|N_R|$};
+\end{scope}
+\end{tikzpicture}
