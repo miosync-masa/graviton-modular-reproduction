@@ -1,7 +1,7 @@
-"""Independent checks for the boundary discussion of Section 5.
+"""Independent checks for the boundary discussion at the end of Section 7.
 
 1. The TT Hessian H = Hess(xyz) is in the kernel of curl, so P = 0 inside the ball
-   does not determine Z = curl^{-1} P there ("Which boundary data enter?").
+   does not determine Z = curl^{-1} P there.
 2. The one-sided terms it moves: int_B |H|^2 = 8 pi R^5/5 and
    oint |n.H|^2 = 16 pi R^4/5; its normal-normal trace is H_nn = 6 R n_x n_y n_z (l = 3).
 3. In the ball, the electric and dual canonical potentials differ by a sphere term.
@@ -9,7 +9,7 @@
    the bulk pairing int_B |H|^2 = 8 pi R^5/5 is cancelled by
    oint sum_j n.(H_j x wh_j) = -8 pi R^5/5, so the original two-form pairs them to zero.
 4. The separated commutator kernel: d^4/dx^4 (1/r) on the axis equals 24/d^5, so
-   4 pi G hbar/R * d^4 Delta^{-1} = -24 G hbar/(R d^5) (Corollary 5.1).
+   4 pi G hbar/R * d^4 Delta^{-1} = -24 G hbar/(R d^5) (Corollary 8.2).
 """
 
 import numpy as np

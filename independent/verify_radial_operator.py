@@ -1,7 +1,7 @@
-"""Independent symbolic checks for the one-particle generator (Appendix A).
+"""Independent symbolic checks for the one-particle generator (Lemma 6.1 and Proposition 6.2).
 
 1. In Fourier space L_N = R p^2/2 + (p^2 Lap_k + 2 k.grad_k)/(2R) for N = (R^2 - r^2)/(2R).
-2. D N D = L_N + 1/R on scalar components (used in the proof of Theorem 4.1).
+2. D N D = L_N + 1/R on scalar components (used in the proof of Lemma 6.1).
 3. For a scalar angular channel with Laplacian eigenvalue mu, D^{-1/2} L_N D^{-1/2}
    reproduces the radial form (1/2R)[p F'' + 3F' - (mu + 5/4) F/p + R^2 p F].
 4. The unitary change x = sqrt(p), measure p^2 dp -> dx, maps that form to

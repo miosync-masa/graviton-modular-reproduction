@@ -1,10 +1,10 @@
-"""Independent check of the fixed-volume identity (5.3) and the record-energy bound.
+"""Independent check of the fixed-volume identity (Proposition 7.1, momentum part) and an energy bound.
 
 1. For a conformally flat maximal slice gamma = (1 + u)^4 delta with Delta u = -rho/8,
    the combination (-A_2 + 2 V_2/R)/(8 pi G) equals kappa int_B N rho, where
    rho stands for |P|^2 and N = (R^2 - r^2)/(2R). Checked for a family of radial
    profiles by direct radial integration (A_2 = 4 oint u, V_2 = 6 int_B u).
-2. Section 3: Pinsker plus the triangle inequality give mean relative entropy >= d^2/2
+2. Supplementary: Pinsker plus the triangle inequality give mean relative entropy >= d^2/2
    for two branches at trace distance d; Longo's bound S <= 2 pi r E/(hbar c) then
    gives mean energy >= hbar c d^2/(4 pi r).
 """
