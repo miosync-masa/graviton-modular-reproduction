@@ -1,7 +1,11 @@
 # The vacuum modular generator of linearized gravity in a ball
 
+[![DOI](https://zenodo.org/badge/github/1478830249.svg)](https://doi.org/10.5281/zenodo.25309282)
+
 Computational checks for the manuscript in `paper/`:
 M. Iizumi, *The Vacuum Modular Generator of Linearized Gravity in a Ball*.
+The code is archived at [doi:10.5281/zenodo.25309282](https://doi.org/10.5281/zenodo.25309282)
+(all versions).
 
 The manuscript determines the modular generator of the free graviton vacuum for
 a round ball in Minkowski space, as a quadratic form in transverse-traceless (TT)
