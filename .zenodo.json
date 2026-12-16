@@ -1,0 +1,11 @@
+{
+  "title": "Verification code for \"The Vacuum Modular Generator of Linearized Gravity in a Ball\"",
+  "upload_type": "software",
+  "description": "Symbolic and numerical checks, and the figure script, for the manuscript \"The Vacuum Modular Generator of Linearized Gravity in a Ball\" by M. Iizumi.",
+  "creators": [
+    {"name": "Iizumi, Masamichi", "affiliation": "Miosync, Inc.", "orcid": "0009-0007-0755-403X"},
+    {"name": "Iizumi, Tamaki", "affiliation": "Miosync, Inc."}
+  ],
+  "license": "MIT",
+  "keywords": ["linearized gravity", "modular Hamiltonian", "causal diamond", "Tomita-Takesaki theory"]
+}
