@@ -19,6 +19,8 @@ INDEPENDENT = (
     "independent/verify_radial_operator.py",
     "independent/verify_boundary_kernel.py",
     "independent/verify_fixed_volume.py",
+    "independent/verify_fixed_volume_electric.py",
+    "independent/verify_proof_steps.py",
 )
 ARCHIVE = (
     "archive/semicl.py",

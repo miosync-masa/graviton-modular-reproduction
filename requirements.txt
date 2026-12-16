@@ -1,4 +1,1 @@
--r requirements.txt
-scipy>=1.13.1
-sympy>=1.13.1
-matplotlib>=3.8
+numpy>=1.26

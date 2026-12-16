@@ -72,8 +72,8 @@ def hamiltonian_flow(wave_vector, frequency, amplitude, x, radius, lapse, a):
 
 def verify(trials, seed):
     rng = np.random.default_rng(seed)
-    max_error = np.zeros(2)
-    largest_mismatch = 0.0
+    dual_errors = []
+    einstein_errors = []
     for _ in range(trials):
         radius = rng.uniform(0.8, 3.2)
         direction = rng.normal(size=3)
@@ -93,15 +93,23 @@ def verify(trials, seed):
             tt += flow.real
             p_sum += p.real
         np.testing.assert_allclose(tt, lie, atol=2e-11, rtol=2e-11)
-        max_error = np.maximum(max_error, np.abs(tt - lie).max(axis=(1, 2)))
-        # The Einstein PP block has the additional electric flow +P/R.
-        einstein_electric = tt[0] + p_sum / radius
-        largest_mismatch = max(largest_mismatch, np.abs(einstein_electric - lie[0]).max())
-    if largest_mismatch < 1e-3:
-        raise AssertionError("Test data did not expose the Einstein electric mismatch")
-    print(f"Weyl flow, {trials} four-wave trials, seed {seed}")
-    print(f"max |delta E| = {max_error[0]:.3e}, max |delta B| = {max_error[1]:.3e}")
-    print(f"max Einstein electric mismatch = {largest_mismatch:.6f}")
+        # Use one common denominator for all electric and magnetic components.
+        scale = np.abs(lie).max()
+        if scale == 0:
+            raise ValueError("relative error is undefined on a vanishing Lie derivative")
+        dual_errors.append(np.abs(tt - lie).max() / scale)
+        einstein = tt.copy()
+        einstein[0] += p_sum / radius
+        einstein_errors.append(np.abs(einstein - lie).max() / scale)
+
+    print(f"{trials} four-wave samples, seed {seed}, NumPy {np.__version__}")
+    print(f"max dual relative error = {max(dual_errors):.5e}")
+    print(f"min Einstein relative error = {min(einstein_errors):.5f}")
+    print(f"median Einstein relative error = {np.median(einstein_errors):.5f}")
+    if max(dual_errors) > 1e-11:
+        raise AssertionError("dual flow does not reproduce the Weyl Lie derivative")
+    if max(einstein_errors) < 1e-3:
+        raise AssertionError("test data did not expose the Einstein electric mismatch")
 
 
 def main():
