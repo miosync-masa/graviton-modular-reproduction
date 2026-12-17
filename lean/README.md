@@ -1,17 +1,39 @@
 # Section 5 formalization
 
-This directory formalizes the algebraic and differential parts of the first two identities of Lemma 5.1. It uses only Lean core. The pinned toolchain is selected by Elan when run from this directory:
+This directory formalizes the algebraic, differential, and Fourier-mode parts
+of the first two identities of Lemma 5.1. The Lean toolchain is fixed by
+`lean-toolchain`; the Mathlib revision is fixed by `lakefile.toml` and
+`lake-manifest.json`.
+
+With Elan installed, run from this directory:
 
 ```sh
-cd lean
-lean -o Section5.olean Section5.lean
-LEAN_PATH=. lean Differential.lean
+lake exe cache get Mathlib/Analysis/Distribution/FourierSchwartz.lean
+lake build
 ```
 
-- `Section5.lean`: the explicit matrix TT projector, linearity and idempotence, the kernel for symmetric longitudinal modes, the Levi-Civita contraction, and the electric product identity on jets.
-- `Differential.lean`: three commuting derivations on a commutative ring. The output of the corrected weighted Laplacian is proved symmetric, divergence-free and trace-free (`correctedL_TT`). The electric remainder is derived from those same derivations, not from a separately prescribed jet: the Laplacian product rule contributes +3c T, the symmetric-gradient correction contributes −2c T, and the result is the local expression plus c T. The theorem `electric_remainder_TT` proves that this whole result is TT.
-- `projected_weightedL` and `projected_electric` conclude the projected equations assuming only the structural projector laws (additivity, fixes TT, annihilates symmetric gradients). `mode_projected_electric` instead uses the explicit matrix projector of `Section5.lean`, given the three transform laws in `Mode`.
+- `Section5.lean`: the explicit matrix TT projector, its longitudinal
+  kernel, the Levi-Civita contraction and the algebraic-jet remainder.
+- `Differential.lean`: for three commuting derivations in a commutative
+  ring, the corrected weighted Laplacian is proved symmetric,
+  divergence-free and trace-free. The derivative calculation proves the
+  electric remainder and its TT property; the projected forms use only
+  the stated structural projector or mode interface.
+- `Fourier.lean`: the actual Mathlib Fourier transform of Schwartz
+  functions on Euclidean 3-space. Every nonzero frequency has a verified
+  unit direction and nonzero symbol scale. The transform takes TT data
+  to transverse, trace-free modes and symmetric gradients to longitudinal
+  modes. The explicit pointwise projector therefore fixes the former and
+  kills the latter. It commutes with the negative Laplacian multiplier,
+  which is proved to be `(2π)^2 ‖ξ‖^2` in Mathlib's convention.
+  `ft_project_of_tt_minus_grad` checks the resulting mode identity for
+  actual Schwartz tensors with a TT representative.
 
-The remaining analytic step is to instantiate the interfaces on the concrete Schwartz core: prove the TT and symmetric-gradient Fourier-symbol identifications, the commutation of the projector with the Laplacian, and the required support/domain facts. In particular, the verified projected electric formula here has the Laplacian **inside** the projection. The magnetic identity, Hamiltonian flow, and modular theorem are not claimed at this stage.
+The analytic scope is pointwise Fourier modes. The global
+Schwartz-to-Schwartz projector on the annular Fourier-support core, its
+support and smoothness, and the concrete realization of the quadratic
+lapse across both files are not yet constructed. The magnetic identity,
+Hamiltonian flow, and modular theorem are not claimed at this stage.
 
-The commands above were tested with Lean 4.24.0. The printed axiom checks list only `propext`, `Classical.choice`, and `Quot.sound`. There are no admitted proofs or Hilbert-space or modular-theoretic axioms.
+`lake build` was tested with Lean 4.24.0. The inspected theorems depend only
+on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
