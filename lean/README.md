@@ -146,8 +146,20 @@ Section 5 on the stated TT core.
   subinterval. The inverse-square threshold and the quadratic lower
   bound at infinity are verified as inequalities.
 
+- `RadialEndpoint.lean`: at zero, the precise sector potential dominates
+  the critical inverse-square potential on an explicit interval.
+  A comparison using the Wronskian then forces any real solution with
+  the displayed matching initial data to dominate `x^(-1/2)`.
+  Its square is not integrable. The existence of that solution on the
+  whole punctured interval is a separate obligation, not assumed as an
+  axiom. At infinity, two real solutions with finite weighted
+  derivative energy and finite L² mass have zero Wronskian, because a
+  nonzero constant Wronskian would force an integrable majorant of
+  `1/x`. The finite-interval cutoff identity is also verified; passing
+  to the limit to obtain the weighted derivative estimate is separate.
+
 The global angular decomposition and its spectral completeness,
-the limit-point and essential-self-adjointness conclusions of
+the full limit-point and essential-self-adjointness conclusions of
 Proposition 6.2, and the modular identification are not claimed here.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
