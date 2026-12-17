@@ -211,7 +211,7 @@ private theorem radius_pos {δ : ℝ} (hδ : 0 < δ) (p : Position) :
   have h : 0 ≤ sqLength p := by simp only [sqLength, sum3]; positivity
   positivity
 
-private theorem hasDerivAt_radius {δ : ℝ} (hδ : 0 < δ) (p : Position) (i : Axis) :
+theorem hasDerivAt_radius {δ : ℝ} (hδ : 0 < δ) (p : Position) (i : Axis) :
     HasDerivAt (fun s : ℝ => radius δ (p + s • axisUnit i))
       (radialGradient δ p i) (0 : ℝ) := by
   have hl (a : Axis) : HasDerivAt (fun s : ℝ => (p + s • axisUnit i) a)

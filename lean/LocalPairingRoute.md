@@ -74,13 +74,18 @@ energy and flux identities from the pointwise symmetric E/B curl
 system. It differentiates the concrete cone weight, including where it
 switches off, and computes the pointwise weighted product rule for the
 difference of two fields. It also turns vanishing difference energy into
-equality of both fields. The final forward comparison theorem takes the
-weighted **integral** balance as input.
+equality of both fields.
 
-`LocalEnergy.lean` supplies the fixed-box divergence step, dominated
-differentiation and the weighted uniqueness criterion. What remains
-on the analytic side is to instantiate those integral hypotheses for
-the compactly supported weighted difference. `LocalPairing.lean`
+`CurvatureIntegral.lean` constructs local time-derivative bounds by
+compactness, integrates the weighted balance over a fixed box, and
+shows that the face flux is zero for the chosen box. The resulting
+comparison `c1_curvature_eq_in_diamond` needs only ambient C¹
+regularity, the symmetric equations on the open diamond, and matching
+data on the initial open ball. No equation is imposed where the
+cutoff is inactive. Time reversal changes the sign of the magnetic
+field, so the same estimate also proves uniqueness in the past half.
+
+`LocalPairing.lean`
 checks differentiated covariance on null tests and extends the real
 pairing on smear generators to the complex formal-adjoint relation.
 The actual free null-test derivation, local geometric slice and
