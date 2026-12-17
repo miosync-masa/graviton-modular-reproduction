@@ -273,9 +273,28 @@ Euclidean norm preserves the product Lebesgue measure, so the Fubini
 calculation introduces no scaling factor. The positive time phase
 evaluates the spacetime Fourier transform at negative temporal
 frequency. Compactly supported smooth component tests enter via
-their Schwartz extension. The resulting graph theorem takes the
-input L² and TT membership explicitly. The local pairing with the
-conformal generator remains separate.
+their Schwartz extension.
+
+`CurvatureInput.lean` discharges the graph theorem's input hypotheses for
+symmetric electric and magnetic component tests. The normalized Fourier
+curl preserves each symmetric TT fiber, and the cone amplitude vanishes
+at zero frequency. The existing endpoint bounds give an L² majorant
+proportional to `(1 + ‖ξ‖)⁻²`. Thus `symmetricTimeSmearing_graph_approx`
+approximates the directly time-integrated input and its operator image in
+the Fourier Hilbert sum without separate TT or L² assumptions on the
+smearing. The symmetry hypothesis is on the test tensors and is preserved
+by the spacetime Fourier transform. The local pairing with the conformal
+generator remains separate.
+
+## Local generator pairing
+
+[LocalPairingRoute.md](LocalPairingRoute.md) records the short local
+comparison. `LocalEnergy.lean` proves the fixed-box divergence step
+and the weighted forward uniqueness criterion. `LocalPairing.lean`
+proves the differentiated covariance identity for null tests and the
+extension from real pairings on smear generators to the complex formal
+adjoint relation. These lemmas do not assert the concrete generator
+identity before the field comparison has been instantiated.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.

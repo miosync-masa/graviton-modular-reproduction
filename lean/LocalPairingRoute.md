@@ -1,0 +1,83 @@
+# Local generator pairing on the diamond
+
+The invariant-flow proof needs the formal-adjoint identity between the
+localized curvature core and the annular Fourier core. It must not
+presuppose that annular Fourier vectors lie in the domain of the
+conformal generator. The two sides can instead be compared as smooth
+curvature fields.
+
+## Null tests and the local Cauchy comparison
+
+Use the real smearing convention of the paper. Let V be the spacetime
+curvature-smearing map and let T_s be the compact-test action on the open
+diamond. Write A for its derivative at zero. The transpose of the free
+equations on symmetric test pairs is
+
+    Dᵗ(P,Q) = (−∂ₜP + symcurl Q, −∂ₜQ − symcurl P).
+
+The signs follow by time integration by parts and formal
+self-adjointness of spatial curl on compact tests. Pairing against
+symmetric tensors allows the curl to be symmetrized. The free equation
+and smearing identity give V(Dᵗψ) = 0. Covariance implies
+V(T_s Dᵗψ) = U(s)V(Dᵗψ) = 0. Differentiating the smeared test path gives
+V(A Dᵗψ) = 0. In particular this step does not differentiate U(s) on
+the annular data u.
+
+The smooth field Aᵗ C_u therefore solves the **symmetric** first-order
+system: its pairing with every Dᵗψ vanishes, and smoothness upgrades the
+distributional equations to pointwise ones. The required geometry at
+t = 0 is the paper's local conformal formula. The equal-time Hamiltonian
+calculation identifies those initial data with those of C_{−i k_R u}
+on the open ball. The two fields must agree on the diamond if the
+following energy argument applies to their smooth difference.
+
+## Fixed-domain energy
+
+For the real symmetric difference (E,B), set
+
+    e = Σⱼ (|Eⱼ|² + |Bⱼ|²),    F = 2 Σⱼ Bⱼ × Eⱼ,
+
+where j indexes columns. Contracting a symmetric tensor with symcurl
+is the same as contracting it with curl, so the symmetric equations give
+∂ₜe = div F. The cross-product inequality and 2ab ≤ a² + b² give |F| ≤ e.
+No separate transversality assumption on the difference is needed.
+
+For 0 ≤ t and ρ < R, use
+rδ(x) = sqrt(|x|² + δ²) and w = χ(ρ − t − rδ(x)), where
+χ(z) = (max(0,z))². This weight is C¹ with χ′ ≥ 0 and
+|∇rδ| ≤ 1. The products with the energy and flux extend by zero,
+with compact support strictly inside the spatial slice of the diamond.
+Strict inequality ρ < R also leaves room for a two-sided time
+neighborhood at t = 0. On any compact time interval before ρ this
+supports differentiation of the weighted integral and eliminates the
+boundary contribution in spatial integration by parts. Thus
+
+    d/dt ∫ w e = ∫ χ′ [−e + ∇rδ · F] ≤ 0.
+
+The integral is nonnegative and zero initially, so continuity implies
+e = 0 wherever w > 0. At any given interior point choose ρ strictly
+between t + |x| and R, then δ > 0 small enough that w > 0 there. The
+argument for negative time reverses F. No limit in δ or differentiating
+integrals on moving spheres is needed.
+
+## Return to the operator problem
+
+Smearing the local field equality with a compact real test Φ gives
+Re ⟨i k₁ VΦ,u⟩ = Re ⟨VΦ,−i k_R u⟩. With the inner product linear
+in the second argument, this identifies imaginary parts; using iu as
+well identifies real parts. Extend from the real smear generators to
+their complex span by sesquilinearity. This is the formal adjoint
+condition in FlowShortcut.
+
+**Formalization status.** LocalEnergy checks the curl flux identity and
+its symmetric contraction, the flux bound by the energy, the choice of
+a positive interior weight, differentiation under an integrable
+dominator, and removal of the divergence term on a fixed box with
+vanishing face values. The weighted balance then implies pointwise
+uniqueness in the forward open diamond.
+LocalPairing checks the differentiation of the null-test identity
+from covariance and the extension of the real pairing on smear generators to the full
+complex formal-adjoint relation. The actual free null-test derivation, local
+geometric slice/transposition, and verification of the balance and its analytic hypotheses for the
+actual smooth local fields are
+not yet Lean results. The concrete closure identity is not claimed.
