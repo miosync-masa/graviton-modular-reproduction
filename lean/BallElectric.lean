@@ -27,7 +27,7 @@ private theorem smoothDeriv_coord (i j : Axis) :
   cases i <;> cases j <;>
     simp [smoothConst, basis, index, Differential.δ, EuclideanSpace.single_apply]
 
-private theorem smoothDerivative_lapse (R : ℝ) (hR : R ≠ 0) (i : Axis) :
+theorem smoothDerivative_lapse (R : ℝ) (hR : R ≠ 0) (i : Axis) :
     smoothDerivatives.d i (smoothLapse R) = smoothLapseGradient R i := by
   have hc : (R : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hR
   change smoothDeriv i (smoothLapse R) = smoothLapseGradient R i
@@ -42,7 +42,7 @@ private theorem smoothDerivative_lapse (R : ℝ) (hR : R ≠ 0) (i : Axis) :
     simp [Differential.δ, Subring.coe_add, Subring.coe_mul] <;>
     field_simp [hc] <;> ring
 
-private theorem smoothDerivative_hessian (R : ℝ) :
+theorem smoothDerivative_hessian (R : ℝ) :
     Differential.Hessian smoothDerivatives (smoothLapseGradient R) (smoothInverseRadius R) := by
   intro i j
   change smoothDeriv i (smoothLapseGradient R j) = _
@@ -152,7 +152,7 @@ theorem lapseMul_radial (R : ℝ) (hR : R ≠ 0) (f : SMap) (x : Space) :
 #print axioms lapseMul_radial
 
 
-private theorem embed_lapseMul (R : ℝ) (f : SMap) :
+theorem embed_lapseMul (R : ℝ) (f : SMap) :
     embed (lapseMul R f) = smoothLapse R * embed f := by
   let T : STensor := fun _ _ => f
   exact congrFun (congrFun (embed_lapseTensor R T) Axis.x) Axis.x
