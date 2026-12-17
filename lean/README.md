@@ -69,9 +69,23 @@ lake build
   negative Laplacian. `ball_lemma_5_1` proves (5.2)–(5.5) for nonzero
   radius and TT core input, with no abstract projector hypotheses.
 
-This is a theorem on the stated core, not a boundedness or self-adjointness
-result on an ambient Hilbert space. The Hamiltonian flow of Proposition 5.2 and
-the modular theorem are outside this milestone.
+- `InverseLap.lean`: constructs the genuine inverse of the negative
+  Laplacian on the same scalar core by the reciprocal Fourier symbol.
+  The singular symbol is harmless where the Fourier transform vanishes
+  near zero. Both inverse identities are proved; the inverse commutes
+  with the derivatives and preserves TT.
+- `HamiltonianFlow.lean`: defines the corrected metric velocity and
+  the shared momentum velocity from the explicit Hamilton equations of
+  Proposition 5.2. Both velocities are TT. On taking the curvature
+  variation the correction cancels the electric `P/R`; without it that
+  residual is present. The magnetic equation is the unmodified local
+  Weyl equation. Electric data determine the metric and magnetic data
+  determine TT momentum on this core.
+
+The induced-flow assertion of Proposition 5.2 starts with the explicit
+Hamilton equations. This does not yet derive them by differentiating
+the integrated quadratic energy, prove uniqueness of that form, or
+establish self-adjointness or the modular theorem.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
