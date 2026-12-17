@@ -192,3 +192,25 @@ and its fourth time derivative control the cone profile through L¹
 norms, providing a route from compact-test Taylor remainders to this
 criterion. This is distinct from proving the required uniform Taylor
 bounds for the full finite geometric test path.
+
+`FlowSelfAdjoint.lean` uses the supplied invariant-flow argument to
+construct the self-adjoint closure of the local-core restriction.
+Conservation of inner products implies symmetry; the bounded-flow
+deficiency argument makes the two shifted ranges dense; closedness
+and the shifted graph estimate then give surjectivity. The theorem
+`shortcut_closure_without_generator` feeds that closure directly
+into `shortcut_closure`: its conclusion is
+`A.closure = S.closure` and self-adjointness of `A.closure`, without
+supplying a separate self-adjoint extension or using Stone's theorem.
+The concrete local flow, its differentiability and preservation of
+inner products, the local core's density, the formal-adjoint pairing
+and the graph approximation are still inputs. The modular-flow
+identification is not a conclusion of this operator lemma alone.
+
+For the finite tensor test action, the bilinear transpose already
+proved in `DiamondFiniteMixing.lean` first yields O(s,q)ᵀ acting on
+the test. Writing it as O(-s, φ_s q) uses the spin cocycle and
+orthogonality. The scalar factor Ω_{-s} also needs the change of
+variables with Jacobian Ω_s^4 and the reciprocal-scale identity.
+The numerical finite-field checks are not proofs of these test
+identities or of the uniform L¹ Taylor estimates.
