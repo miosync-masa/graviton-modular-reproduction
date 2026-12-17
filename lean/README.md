@@ -137,8 +137,18 @@ Section 5 on the stated TT core.
   The complex L² pairing gives the paper's unscaled energy identity;
   the real-valued energy also has the stated √(κ/ħ) normalization.
 
-Essential self-adjointness (Proposition 6.2) and the modular
-identification are not claimed here.
+- `RadialLiouville.lean`: the projector direction is constant on positive
+  rays. With the angular eigenvalue as a parameter, the two D^(-1/2)
+  factors give the radial coefficient `λ + 5/4`. The Liouville transform
+  then gives `4λ + 35/4`, preserves the weighted L² norm (with the actual
+  substitution Jacobian), and is invertible on the positive half-line.
+  Both directions preserve smooth profiles supported in a compact
+  subinterval. The inverse-square threshold and the quadratic lower
+  bound at infinity are verified as inequalities.
+
+The global angular decomposition and its spectral completeness,
+the limit-point and essential-self-adjointness conclusions of
+Proposition 6.2, and the modular identification are not claimed here.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
