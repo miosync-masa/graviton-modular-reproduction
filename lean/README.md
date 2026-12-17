@@ -309,7 +309,10 @@ preserves symmetry and support. `CurvatureTestTranspose.lean` derives the
 weak equation using tensor integration by parts, and
 `CurvaturePairing.lean` proves the local formal-adjoint relation from
 the physical test covariance, transpose, and smearing representation.
-The geometric and one-particle realization inputs are explicit.
+`FreeFieldPairing.lean` proves the free-wave real smearing
+representation in the ambient Fourier L² space on the annular TT core,
+including the canonical velocity. The geometric conformal action and
+the physical Hilbert realization remain separate inputs.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.

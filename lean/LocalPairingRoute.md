@@ -125,9 +125,24 @@ two-sided diamond uniqueness theorem to conclude the complex local
 formal-adjoint identity. It does not assume this identity or that the
 annular vectors are in the domain of the conformal generator.
 
-To apply the theorem to the paper's specific realization, those
-geometric and representation inputs must be instantiated, including
-the actual conformal test action and the identification of the free
-smearing with the real inner product. The statement is on an abstract
-physical Hilbert space embedded in the Fourier sum, not a claim of
-density of the TT subspace in the nine-component ambient space.
+`FreeFieldAmplitude.lean` identifies the adjoints of the angular
+symbols: on TT amplitudes the electric field has factor p^(3/2),
+and the magnetic field has the additional angular cross product
+with the opposite sign to the magnetic test map. The amplitudes
+are integrable because the Fourier core has compact annular support.
+They satisfy the two curl equations at the symbol level.
+
+`FreeFieldPairing.lean` constructs the inverse-cone electric and
+magnetic waves and proves the actual spacetime smearing identity
+against their real parts for real symmetric tests. The proof
+identifies the ambient Fourier L² inner product componentwise and
+uses Fubini with an integrable product majorant. The same result
+applies to the Fourier-core velocity -i k_R u.
+
+To instantiate the local pairing theorem, the remaining inputs
+are the geometric conformal test action and its transposition, the
+physical Hilbert realization, and the identification of the smooth
+free comparison evolution and its initial values with the inverse-
+cone fields. The pairing result itself does not assume a conformal
+generator domain for annular vectors. Nor does it assert density of
+TT data in the full nine-component Fourier sum.
