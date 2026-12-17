@@ -8,7 +8,7 @@ of the first two identities of Lemma 5.1. The Lean toolchain is fixed by
 With Elan installed, run from this directory:
 
 ```sh
-lake exe cache get Mathlib/Analysis/Distribution/FourierSchwartz.lean Mathlib/Analysis/InnerProductSpace/Calculus.lean
+lake exe cache get Mathlib/Analysis/Distribution/FourierSchwartz.lean Mathlib/Analysis/InnerProductSpace/Calculus.lean Mathlib/Analysis/Calculus/FDeriv/Symmetric.lean
 lake build
 ```
 
@@ -39,11 +39,26 @@ lake build
   pointwise symbol. The electric operator identity follows when given
   the Schwartz-core realization of the product/gradient decomposition.
 
+- `SmoothRing.lean`: realizes the differential-ring interface using
+  smooth complex-valued functions on real Euclidean 3-space. Mixed
+  derivatives commute by symmetry of the second Fréchet derivative.
+- `Lapse.lean`: multiplication by a position coordinate is Fourier
+  differentiation up to the verified nonzero constant. Differentiation
+  cannot enlarge the compact Fourier support. This realizes multiplication
+  by the quadratic lapse, contraction with its gradient, and the weighted
+  differential operator on the same core.
+- `BallElectric.lean`: identifies the explicit lapse with
+  `(R² − ‖x‖²)/(2R)`, verifies its gradient and Hessian, and connects
+  the differential-ring and Schwartz realizations. For TT core input
+  and nonzero real radius, `ball_projected_weighted` gives the first
+  projected identity and `ball_electric_operator` gives the second,
+  with the term `T/R` and the Laplacian outside the actual projector.
+  These results assume neither an abstract projector nor a
+  product/gradient decomposition.
+
 The core result does not claim a bounded operator on an ambient normed
-space. The remaining electric-side step is realizing the concrete
-quadratic lapse and its product/gradient decomposition in this
-Schwartz-core model. The magnetic identity, Hamiltonian flow, and modular
-theorem are not claimed at this stage.
+space. The remaining curl identities of Lemma 5.1, the Hamiltonian flow,
+and the modular theorem are outside this milestone.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
