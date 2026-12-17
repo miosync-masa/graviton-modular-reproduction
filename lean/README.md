@@ -286,5 +286,15 @@ smearing. The symmetry hypothesis is on the test tensors and is preserved
 by the spacetime Fourier transform. The local pairing with the conformal
 generator remains separate.
 
+## Local generator pairing
+
+[LocalPairingRoute.md](LocalPairingRoute.md) records the short local
+comparison. `LocalEnergy.lean` proves the fixed-box divergence step
+and the weighted forward uniqueness criterion. `LocalPairing.lean`
+proves the differentiated covariance identity for null tests and the
+extension from real pairings on smear generators to the complex formal
+adjoint relation. These lemmas do not assert the concrete generator
+identity before the field comparison has been instantiated.
+
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
