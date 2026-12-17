@@ -64,7 +64,7 @@ theorem partial_ft (i : Axis) (f : SMap) (ξ : Space) :
 def FourierSupported (K : Set Space) (f : SMap) : Prop :=
   ∀ ξ, ξ ∉ K → ft f ξ = 0
 
-private theorem supported_add {K : Set Space} {f g : SMap}
+theorem supported_add {K : Set Space} {f g : SMap}
     (hf : FourierSupported K f) (hg : FourierSupported K g) : FourierSupported K (f + g) := by
   intro ξ hξ
   rw [map_add, SchwartzMap.add_apply, hf ξ hξ, hg ξ hξ, add_zero]
@@ -74,12 +74,12 @@ private theorem supported_neg {K : Set Space} {f : SMap}
   intro ξ hξ
   rw [map_neg, SchwartzMap.neg_apply, hf ξ hξ, neg_zero]
 
-private theorem supported_smul {K : Set Space} {f : SMap}
+theorem supported_smul {K : Set Space} {f : SMap}
     (hf : FourierSupported K f) (c : ℂ) : FourierSupported K (c • f) := by
   intro ξ hξ
   rw [map_smul, SchwartzMap.smul_apply, hf ξ hξ, smul_zero]
 
-private theorem supported_partial {K : Set Space} {f : SMap}
+theorem supported_partial {K : Set Space} {f : SMap}
     (hf : FourierSupported K f) (i : Axis) : FourierSupported K (partialD i f) := by
   intro ξ hξ
   rw [partialD, ft_directional, hf ξ hξ, mul_zero]

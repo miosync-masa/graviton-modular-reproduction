@@ -1,7 +1,7 @@
 # Section 5 formalization
 
-This directory formalizes the algebraic, differential, and Fourier-analytic parts
-of the first two identities of Lemma 5.1. The Lean toolchain is fixed by
+This directory formalizes all four identities of Lemma 5.1 on the compact-frequency
+Schwartz core (equations 5.2–5.5). The Lean toolchain is fixed by
 `lean-toolchain`; the Mathlib revision is fixed by `lakefile.toml` and
 `lake-manifest.json`.
 
@@ -56,9 +56,22 @@ lake build
   These results assume neither an abstract projector nor a
   product/gradient decomposition.
 
-The core result does not claim a bounded operator on an ambient normed
-space. The remaining curl identities of Lemma 5.1, the Hamiltonian flow,
-and the modular theorem are outside this milestone.
+- `Lemma51.lean`: the supplied additive commutation-relations proof for
+  all four identities, using the common `Graviton.Axis` from `Section5`.
+  The component space is an additive integer module and does not require
+  a multiplicative unit.
+- `Lemma51Core.lean`: instantiates those relations on the actual scalar
+  Schwartz submodule with compact Fourier support disjoint from zero.
+  The concrete derivatives and lapse multipliers obey the verified
+  commutators. A finite union of the component supports gives the common
+  support needed to apply the position-space projector; it satisfies
+  additivity, fixes TT, kills symmetric gradients, and commutes with the
+  negative Laplacian. `ball_lemma_5_1` proves (5.2)–(5.5) for nonzero
+  radius and TT core input, with no abstract projector hypotheses.
+
+This is a theorem on the stated core, not a boundedness or self-adjointness
+result on an ambient Hilbert space. The Hamiltonian flow of Proposition 5.2 and
+the modular theorem are outside this milestone.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
