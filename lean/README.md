@@ -155,8 +155,14 @@ Section 5 on the stated TT core.
   axiom. At infinity, two real solutions with finite weighted
   derivative energy and finite L² mass have zero Wronskian, because a
   nonzero constant Wronskian would force an integrable majorant of
-  `1/x`. The finite-interval cutoff identity is also verified; passing
-  to the limit to obtain the weighted derivative estimate is separate.
+  `1/x`. The finite-interval cutoff identity is also verified.
+- `RadialInfinity.lean`: uses the explicit cutoff
+  `(1 - b/x)(1 - x/c)/x` on `[b,c]`. The uniform estimates and an
+  exhaustion of the positive half-line imply square integrability of
+  `y'/x` for every real L² zero-energy solution on a tail. The Wronskian
+  of any two such L² solutions consequently vanishes, with no separate
+  derivative-integrability hypothesis. In particular, a nondegenerate
+  fundamental pair for the sector cannot consist of two L² solutions.
 
 The global angular decomposition and its spectral completeness,
 the full limit-point and essential-self-adjointness conclusions of
