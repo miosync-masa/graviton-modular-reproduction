@@ -1,7 +1,7 @@
 # Section 5 formalization
 
-This directory formalizes all four identities of Lemma 5.1 on the compact-frequency
-Schwartz core (equations 5.2–5.5). The Lean toolchain is fixed by
+This directory formalizes Lemma 5.1 (equations 5.2–5.5), Proposition 5.2,
+and Lemma 5.3 on the compact-frequency Schwartz TT core. The Lean toolchain is fixed by
 `lean-toolchain`; the Mathlib revision is fixed by `lakefile.toml` and
 `lake-manifest.json`.
 
@@ -106,9 +106,17 @@ lake build
   the stated Weyl flow. Nondegeneracy uses the actual L² norm, and
   uniqueness of the form uses its degree-two scaling along each ray.
 
-This completes the quadratic Hamiltonian statement of Proposition 5.2
-on the stated TT core. The self-adjointness and modular conclusions are
-separate and are not claimed here.
+- `DualMomentum.lean`: expands the curl square columnwise and performs
+  two spatial integrations by parts. The TT divergence eliminates the
+  derivative terms and the lapse Hessian gives `−‖Z‖²/R`.
+  `dualPotential` is a two-sided inverse of curl on TT data, with
+  `‖Z‖² = ⟨P,D⁻²P⟩`. The theorem `quadraticEnergy_dual` proves the
+  identity `Q = H_dual` of Lemma 5.3, with the same normalization
+  and domain as Proposition 5.2.
+
+This completes the classical quadratic Hamiltonian construction of
+Section 5 on the stated TT core. The self-adjointness and modular
+conclusions are separate and are not claimed here.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.

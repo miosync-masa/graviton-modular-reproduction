@@ -83,7 +83,7 @@ theorem vpair_inverseLap (f g : V) :
   exact h.symm
 
 /-- Multiplication by a real scalar function is symmetric for the real integral. -/
-private theorem real_multiplier_symmetric (f g wf wg : SMap) (q : Space → ℝ)
+theorem real_multiplier_symmetric (f g wf wg : SMap) (q : Space → ℝ)
     (hf : ∀ x, wf x = q x • f x) (hg : ∀ x, wg x = q x • g x) :
     pairing f wg = pairing wf g := by
   rw [pairing_integral, pairing_integral]
