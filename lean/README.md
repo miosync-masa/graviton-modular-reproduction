@@ -266,10 +266,16 @@ coefficients by bounding their jets on the compact unit sphere.
 formula. The projected inner half-power is an explicit finite sum of degree-one coefficients times
 restricted spacetime Schwartz tests. Its endpoint estimates therefore
 follow from the cone bounds and feed the graph-approximation theorem.
-The graph theorem takes the profile's ambient L² and TT membership as
-inputs. The construction starts with the momentum-space smearing
-formula; the spacetime integration identity and the local pairing with
-the conformal generator are not formalized here.
+`CurvatureSpacetimeIntegral.lean` derives the cone formula from
+time-smearing the electric and magnetic spatial Fourier modes. It
+proves that replacing the max norm on spacetime coordinates by the
+Euclidean norm preserves the product Lebesgue measure, so the Fubini
+calculation introduces no scaling factor. The positive time phase
+evaluates the spacetime Fourier transform at negative temporal
+frequency. Compactly supported smooth component tests enter via
+their Schwartz extension. The resulting graph theorem takes the
+input L² and TT membership explicitly. The local pairing with the
+conformal generator remains separate.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
