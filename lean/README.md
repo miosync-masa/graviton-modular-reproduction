@@ -1,6 +1,6 @@
 # Section 5 formalization
 
-This directory formalizes the algebraic, differential, and Fourier-mode parts
+This directory formalizes the algebraic, differential, and Fourier-analytic parts
 of the first two identities of Lemma 5.1. The Lean toolchain is fixed by
 `lean-toolchain`; the Mathlib revision is fixed by `lakefile.toml` and
 `lake-manifest.json`.
@@ -8,7 +8,7 @@ of the first two identities of Lemma 5.1. The Lean toolchain is fixed by
 With Elan installed, run from this directory:
 
 ```sh
-lake exe cache get Mathlib/Analysis/Distribution/FourierSchwartz.lean
+lake exe cache get Mathlib/Analysis/Distribution/FourierSchwartz.lean Mathlib/Analysis/InnerProductSpace/Calculus.lean
 lake build
 ```
 
@@ -29,11 +29,21 @@ lake build
   `ft_project_of_tt_minus_grad` checks the resulting mode identity for
   actual Schwartz tensors with a TT representative.
 
-The analytic scope is pointwise Fourier modes. The global
-Schwartz-to-Schwartz projector on the annular Fourier-support core, its
-support and smoothness, and the concrete realization of the quadratic
-lapse across both files are not yet constructed. The magnetic identity,
-Hamiltonian flow, and modular theorem are not claimed at this stage.
+- `Core.lean`: multiply by the TT symbol in Fourier space and use its
+  smoothness away from zero. The input vanishes near zero; the output
+  has support in the same compact set. This yields a genuine Schwartz
+  tensor and, by inverse Fourier transform, a complex linear map on
+  the compact-frequency core. On symmetric inputs its range is TT and
+  it is idempotent. It kills symmetric gradients in its domain and
+  commutes with the negative Laplacian as an operator, not only as a
+  pointwise symbol. The electric operator identity follows when given
+  the Schwartz-core realization of the product/gradient decomposition.
+
+The core result does not claim a bounded operator on an ambient normed
+space. The remaining electric-side step is realizing the concrete
+quadratic lapse and its product/gradient decomposition in this
+Schwartz-core model. The magnetic identity, Hamiltonian flow, and modular
+theorem are not claimed at this stage.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
