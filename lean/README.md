@@ -298,8 +298,13 @@ fields with the equations assumed only on the open diamond.
 `LocalPairing.lean`
 proves the differentiated covariance identity for null tests and the
 extension from real pairings on smear generators to the complex formal
-adjoint relation. These lemmas do not assert the concrete generator
-identity before the field comparison has been instantiated.
+adjoint relation. `ConformalVariation.lean` feeds compact residual tests
+and matching slice data to the uniqueness theorem, and transports field
+equality through compact smearing. `ConformalCoreSlice.lean` checks
+the concrete canonical velocity against the slice coefficients.
+`FreeNullCone.lean` gives the projected symbol cancellation for the free
+null test. The geometric test-action and smearing identities remain
+explicit inputs; the concrete generator identity is not yet claimed.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
