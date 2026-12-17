@@ -290,7 +290,10 @@ generator remains separate.
 
 [LocalPairingRoute.md](LocalPairingRoute.md) records the short local
 comparison. `LocalEnergy.lean` proves the fixed-box divergence step
-and the weighted forward uniqueness criterion. `LocalPairing.lean`
+and the weighted forward uniqueness criterion. `CurvatureEnergy.lean`
+derives the pointwise weighted balance for the symmetric E/B equations,
+including the actual cone cutoff. Its forward comparison still requires
+the integrated balance. `LocalPairing.lean`
 proves the differentiated covariance identity for null tests and the
 extension from real pairings on smear generators to the complex formal
 adjoint relation. These lemmas do not assert the concrete generator
