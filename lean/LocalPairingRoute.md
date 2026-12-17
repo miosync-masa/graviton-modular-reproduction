@@ -166,3 +166,14 @@ the E/B block, which exchanges fields with opposite signs, is
 therefore its own transpose. These are infinitesimal calculations:
 they do not identify the finite geometric action or show the strong
 derivative of a smeared finite-flow test path.
+
+`DiamondFiniteFlow.lean` gives the Cartesian diamond flow for every
+real rapidity. With b = (exp s − 1)/(exp s + 1), each null coordinate
+u = t ± r is transformed by (u + Rb)/(1 + bu/R). Its cross ratio
+(R+u)/(R−u) is multiplied by exp s. This proves preservation of
+the open diamond, the full group law and the inverse, including the
+spatial origin. Differentiation gives the diamond vector field at
+all parameters. The inverse-flow scalar test path has the previous
+scalar transpose as its pointwise derivative in the smearing chart.
+Finite Lorentz mixing, the conformal Jacobian for the full tensor
+transpose, and differentiation in the one-particle norm are separate.
