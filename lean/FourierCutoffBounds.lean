@@ -429,7 +429,7 @@ private theorem kFourierExpr_weightedJet (R : ℝ) (F : Space → Tensor ℂ) (�
     (project_norm_le _ _ (direction_norm_le ξ)
       (fun a b => metricExpr_weightedJet R (h a b)) i j) (norm_nonneg _)
 
-private theorem origin_null : ∀ᵐ ξ : Space ∂volume, ξ ≠ 0 := by
+theorem curvature_origin_null : ∀ᵐ ξ : Space ∂volume, ξ ≠ 0 := by
   simpa only [mem_singleton_iff] using (countable_singleton (0 : Space)).ae_notMem (volume : Measure Space)
 
 /-- The real cutoff images converge as soon as the Cartesian weighted
@@ -475,9 +475,9 @@ theorem kCore_truncate_tendsto_of_weightedJet (R : ℝ) (hR : R ≠ 0)
   have hm : AEStronglyMeasurable Y volume := by
     apply aestronglyMeasurable_of_tendsto_ae atTop (f := fun n ξ => G n ξ)
       (fun n => (G n).continuous.aestronglyMeasurable)
-    filter_upwards [origin_null] with ξ hξ
+    filter_upwards [curvature_origin_null] with ξ hξ
     exact tendsto_nhds_of_eventually_eq (kCore_truncate_eventually_eq R hR F hF hξ i j)
-  have hYlp : MemLp Y 2 volume := (hL.const_mul C).mono' hm (origin_null.mono fun _ => hY)
+  have hYlp : MemLp Y 2 volume := (hL.const_mul C).mono' hm (curvature_origin_null.mono fun _ => hY)
   refine ⟨hYlp, ?_⟩
   let E := fun ξ => ((C * (3 * D + 1) + C) * L ξ : ℝ)
   have hE : MemLp E 2 volume := hL.const_mul _
@@ -485,7 +485,7 @@ theorem kCore_truncate_tendsto_of_weightedJet (R : ℝ) (hR : R ≠ 0)
   have hEc : MemLp Ec 2 volume := Complex.ofRealCLM.comp_memLp' hE
   apply kCore_truncate_tendsto_L2 R hR F hF i j hYlp Ec hEc
   intro n
-  filter_upwards [origin_null] with ξ hξ
+  filter_upwards [curvature_origin_null] with ξ hξ
   change ‖G n ξ - Y ξ‖ ≤ ‖(E ξ : ℂ)‖
   rw [Complex.norm_real]
   calc
@@ -494,24 +494,24 @@ theorem kCore_truncate_tendsto_of_weightedJet (R : ℝ) (hR : R ≠ 0)
     _ = E ξ := by dsimp [E]; ring
     _ ≤ _ := Real.le_norm_self _
 
-private def decay (ξ : Space) : ℝ := 1 / (1 + ‖ξ‖)^2
+def fourierDecay (ξ : Space) : ℝ := 1 / (1 + ‖ξ‖)^2
 
-private theorem decay_L2 : MemLp decay 2 (volume : Measure Space) := by
+theorem fourierDecay_L2 : MemLp fourierDecay 2 (volume : Measure Space) := by
   have hdim : (Module.finrank ℝ Space : ℝ) < 4 := by
     norm_num [Space, finrank_euclideanSpace_fin]
   have h := integrable_one_add_norm (μ := (volume : Measure Space)) hdim
-  have hm : Continuous decay := by
-    unfold decay
+  have hm : Continuous fourierDecay := by
+    unfold fourierDecay
     exact continuous_const.div ((continuous_const.add continuous_norm).pow 2) (fun u => by positivity)
   apply (integrable_norm_rpow_iff hm.aestronglyMeasurable (p := 2) (by norm_num) (by norm_num)).mp
   convert h using 1
   ext u
   have h₀ : 0 ≤ 1 + ‖u‖ := by positivity
   rw [show (2 : ℝ≥0∞).toReal = 2 by norm_num, Real.rpow_two, Real.rpow_neg h₀, Real.rpow_ofNat]
-  unfold decay
+  unfold fourierDecay
   rw [Real.norm_of_nonneg (by positivity), one_div, inv_pow, ← pow_mul]
 
-private theorem halfPower_norm_sqrt {ξ : Space} (hξ : ξ ≠ 0) :
+theorem halfPower_norm_sqrt {ξ : Space} (hξ : ξ ≠ 0) :
     ‖powerSymbol (-1 / 2) ξ‖ * Real.sqrt ‖ξ‖ = (Real.sqrt (2 * Real.pi))⁻¹ := by
   have hp := kNorm_pos hξ
   rw [powerSymbol, Complex.norm_real, Real.norm_of_nonneg (Real.rpow_nonneg hp.le _),
@@ -541,7 +541,7 @@ theorem kCore_truncate_tendsto_of_rates (R : ℝ) (hR : R ≠ 0)
       Tendsto (fun n => intoL2 (ft (kCore R hR
         (fun a b => truncateFourier (fun u => F u a b) (hF a b) n) i j).val)) atTop
         (𝓝 (h.toLp (fun ξ => kFourierExpr R F ξ i j))) := by
-  let B := fun ξ : Space => 4 * A * Real.sqrt ‖ξ‖ * decay ξ
+  let B := fun ξ : Space => 4 * A * Real.sqrt ‖ξ‖ * fourierDecay ξ
   apply kCore_truncate_tendsto_of_weightedJet R hR F hF B _ _ i j
   · intro ξ hξ a b
     let r := ‖ξ‖
@@ -574,13 +574,13 @@ theorem kCore_truncate_tendsto_of_rates (R : ℝ) (hR : R ≠ 0)
           have hh := mul_le_mul_of_nonneg_left hs₁ (show 0 ≤ 4 * A * r^2 by positivity)
           nlinarith
   · have he : (fun ξ => ‖powerSymbol (-1 / 2) ξ‖ * B ξ) =ᵐ[volume]
-        (fun ξ => (4 * A * (Real.sqrt (2 * Real.pi))⁻¹) * decay ξ) := by
-      filter_upwards [origin_null] with ξ hξ
-      change ‖powerSymbol (-1 / 2) ξ‖ * (4 * A * Real.sqrt ‖ξ‖ * decay ξ) = _
-      rw [show ‖powerSymbol (-1 / 2) ξ‖ * (4 * A * Real.sqrt ‖ξ‖ * decay ξ) =
-          (4 * A * (‖powerSymbol (-1 / 2) ξ‖ * Real.sqrt ‖ξ‖)) * decay ξ by ring,
+        (fun ξ => (4 * A * (Real.sqrt (2 * Real.pi))⁻¹) * fourierDecay ξ) := by
+      filter_upwards [curvature_origin_null] with ξ hξ
+      change ‖powerSymbol (-1 / 2) ξ‖ * (4 * A * Real.sqrt ‖ξ‖ * fourierDecay ξ) = _
+      rw [show ‖powerSymbol (-1 / 2) ξ‖ * (4 * A * Real.sqrt ‖ξ‖ * fourierDecay ξ) =
+          (4 * A * (‖powerSymbol (-1 / 2) ξ‖ * Real.sqrt ‖ξ‖)) * fourierDecay ξ by ring,
         halfPower_norm_sqrt hξ]
-    exact (decay_L2.const_mul _).ae_eq he.symm
+    exact (fourierDecay_L2.const_mul _).ae_eq he.symm
 
 instance instFintypeFourierAxis : Fintype Axis :=
   Fintype.ofList [.x, .y, .z] (by intro i; cases i <;> simp)
