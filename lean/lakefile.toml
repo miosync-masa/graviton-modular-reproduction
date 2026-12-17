@@ -8,4 +8,4 @@ rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
 
 [[lean_lib]]
 name = "GravitonLean"
-roots = ["Section5", "Differential", "Fourier", "Core"]
+roots = ["Section5", "Differential", "Fourier", "Core", "SmoothRing", "Lapse", "BallElectric"]
