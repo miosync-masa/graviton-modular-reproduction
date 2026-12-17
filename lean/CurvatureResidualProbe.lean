@@ -32,19 +32,65 @@ private theorem probe_contract (f : SpacetimeSchwartz) (i j : Axis) (w : Spaceti
     first | exact Or.inl trivial | ring_nf
   all_goals exact Or.inl True.intro
 
+/-- Componentwise reality of the localized test pair. -/
+def LocalTestPair.IsReal {U : Set SpacetimeFrequency} (φ : LocalTestPair U) : Prop :=
+  (∀ i j w, (φ.e i j w).im = 0) ∧ ∀ i j w, (φ.b i j w).im = 0
+
+private theorem directional_im_zero (d : SpacetimeFrequency) (f : SpacetimeSchwartz)
+    (hf : ∀ w, (f w).im = 0) (w : SpacetimeFrequency) :
+    (spacetimeDirectional d f w).im = 0 := by
+  have hh := Complex.imCLM.hasFDerivAt.comp w (f.differentiable w).hasFDerivAt
+  have hz : (Complex.imCLM : ℂ → ℝ) ∘ (f : SpacetimeFrequency → ℂ) = 0 := funext hf
+  rw [hz] at hh
+  have hd := congrArg (fun A : SpacetimeFrequency →L[ℝ] ℝ => A d) hh.fderiv.symm
+  simpa [spacetimeDirectional, SchwartzMap.pderivCLM_apply] using hd
+
+theorem LocalTestPair.IsReal.transpose {U : Set SpacetimeFrequency} {φ : LocalTestPair U}
+    (h : φ.IsReal) : φ.transpose.IsReal := by
+  have ht (P : SpacetimeTensor) (hP : ∀ i j w, (P i j w).im = 0)
+      (i j : Axis) (w : SpacetimeFrequency) : (testTime (P i j) w).im = 0 :=
+    directional_im_zero _ _ (hP i j) w
+  have hs (P : SpacetimeTensor) (hP : ∀ i j w, (P i j w).im = 0)
+      (a i j : Axis) (w : SpacetimeFrequency) : (testSpace a (P i j) w).im = 0 :=
+    directional_im_zero _ _ (hP i j) w
+  have hr (P : SpacetimeTensor) (hP : ∀ i j w, (P i j w).im = 0)
+      (i j : Axis) (w : SpacetimeFrequency) : (rawTestCurl P i j w).im = 0 := by
+    cases i <;> simp [rawTestCurl, SchwartzMap.sub_apply, Complex.sub_im, hs P hP]
+  have hc (P : SpacetimeTensor) (hP : ∀ i j w, (P i j w).im = 0)
+      (i j : Axis) (w : SpacetimeFrequency) : (symTestCurl P i j w).im = 0 := by
+    simp [symTestCurl, SchwartzMap.smul_apply, SchwartzMap.add_apply, smul_eq_mul,
+      Complex.mul_im, Complex.add_im, hr P hP]
+  constructor
+  · intro i j w
+    change (freeTransposeE φ.e φ.b i j w).im = 0
+    simp [freeTransposeE, SchwartzMap.add_apply, SchwartzMap.neg_apply, Complex.add_im,
+      Complex.neg_im, ht _ h.1, hc _ h.2]
+  · intro i j w
+    change (freeTransposeB φ.e φ.b i j w).im = 0
+    simp [freeTransposeB, SchwartzMap.sub_apply, SchwartzMap.neg_apply, Complex.sub_im,
+      Complex.neg_im, ht _ h.2, hc _ h.1]
+
+private theorem probe_real (f : SpacetimeSchwartz)
+    (hf : ∀ w, (f w).im = 0) (i j a b : Axis) (w : SpacetimeFrequency) :
+    (symmetricProbe f i j a b w).im = 0 := by
+  unfold symmetricProbe
+  split <;> split <;>
+    simp [SchwartzMap.add_apply, SchwartzMap.smul_apply, smul_eq_mul, Complex.add_im,
+      Complex.mul_im, hf]
+
 /-- Vanishing against localized symmetric component tests forces each
 real residual component to vanish pointwise. -/
 theorem chartResidual_re_zero_of_weak {U : Set SpacetimeFrequency} (hU : IsOpen U)
     (R_E R_B : ChartField)
     (hE : ∀ i j, Continuous (fun w => R_E w i j)) (hB : ∀ i j, Continuous (fun w => R_B w i j))
     (hEs : ∀ w i j, R_E w i j = R_E w j i) (hBs : ∀ w i j, R_B w i j = R_B w j i)
-    (hweak : ∀ φ : LocalTestPair U, (chartSmear φ.e φ.b R_E R_B).re = 0)
+    (hweak : ∀ φ : LocalTestPair U, φ.IsReal → (chartSmear φ.e φ.b R_E R_B).re = 0)
     {w : SpacetimeFrequency} (hw : w ∈ U) :
     (∀ i j, (R_E w i j).re = 0) ∧ ∀ i j, (R_B w i j).re = 0 := by
   have hs (G : ChartField) (hG : ∀ i j, Continuous (fun z => G z i j))
       (hGs : ∀ z i j, G z i j = G z j i)
       (h : ∀ f : SpacetimeSchwartz, HasCompactSupport (f : SpacetimeFrequency → ℂ) →
-        tsupport (f : SpacetimeFrequency → ℂ) ⊆ U → ∀ i j,
+        tsupport (f : SpacetimeFrequency → ℂ) ⊆ U → (∀ w, (f w).im = 0) → ∀ i j,
         (∫ z, cContract (evalTests (symmetricProbe f i j) z) (G z)).re = 0)
       (i j : Axis) : (G w i j).re = 0 := by
     have hc : Continuous (fun z => (G z i j).re) := Complex.continuous_re.comp (hG i j)
@@ -61,7 +107,7 @@ theorem chartResidual_re_zero_of_weak {U : Set SpacetimeFrequency} (hU : IsOpen 
           intro z hz
           by_contra hn
           exact hz (by change (g z : ℂ) = 0; rw [image_eq_zero_of_notMem_tsupport hn]; simp)
-        have htest := h f hf hsub i j
+        have htest := h f hf hsub (fun w => Complex.ofReal_im (g w)) i j
         have hh (z : SpacetimeFrequency) := probe_contract f i j z (G z) (hGs z)
         simp_rw [hh] at htest
         have hi : Integrable (fun z => f z * G z i j) :=
@@ -73,19 +119,19 @@ theorem chartResidual_re_zero_of_weak {U : Set SpacetimeFrequency} (hU : IsOpen 
       hU hc.continuousOn continuousOn_const hw
   constructor
   · apply hs R_E hE hEs
-    intro f hf hfu i j
+    intro f hf hfu hreal i j
     let φ : LocalTestPair U := ⟨symmetricProbe f i j, 0, probe_sym f i j, fun _ _ => rfl,
       fun a b => hf.of_isClosed_subset isClosed_closure (probe_support f i j a b),
       fun _ _ => by simp [HasCompactSupport, tsupport, Function.support_zero], fun a b => (probe_support f i j a b).trans hfu,
       fun _ _ => by simp [tsupport, Function.support_zero]⟩
-    simpa [chartSmear, φ, cContract, evalTests, sum3] using hweak φ
+    simpa [chartSmear, φ, cContract, evalTests, sum3] using hweak φ ⟨probe_real f hreal i j, fun _ _ _ => rfl⟩
   · apply hs R_B hB hBs
-    intro f hf hfu i j
+    intro f hf hfu hreal i j
     let φ : LocalTestPair U := ⟨0, symmetricProbe f i j, fun _ _ => rfl, probe_sym f i j,
       fun _ _ => by simp [HasCompactSupport, tsupport, Function.support_zero],
       fun a b => hf.of_isClosed_subset isClosed_closure (probe_support f i j a b),
       fun _ _ => by simp [tsupport, Function.support_zero], fun a b => (probe_support f i j a b).trans hfu⟩
-    simpa [chartSmear, φ, cContract, evalTests, sum3] using hweak φ
+    simpa [chartSmear, φ, cContract, evalTests, sum3] using hweak φ ⟨fun _ _ _ => rfl, probe_real f hreal i j⟩
 
 #print axioms chartResidual_re_zero_of_weak
 

@@ -116,9 +116,10 @@ theorem coreFiberTT (u : CoreTensor) (hu : TT (pack u).val) (ξ : Space) :
       (frequencyScale_ne_zero ξ hξ) (fun i => normalized_symbol ξ hξ i) hu
     exact ⟨h₁.1,h₁.2.1,h₁.2.2.2⟩
 
-private theorem freeAmplitude_integrable (m : Bool) (u : CoreTensor) (i j : Axis) :
-    Integrable (if m then fun ξ => freeMagneticAmplitude u ξ i j
-      else fun ξ => freeElectricAmplitude u ξ i j) volume := by
+private theorem freeAmplitude_regular (m : Bool) (u : CoreTensor) (i j : Axis) :
+    let F := if m then fun ξ => freeMagneticAmplitude u ξ i j
+      else fun ξ => freeElectricAmplitude u ξ i j
+    Continuous F ∧ HasCompactSupport F := by
   obtain ⟨K,hK,hK0,hKf⟩ := (pack u).property
   let F := if m then fun ξ => freeMagneticAmplitude u ξ i j
       else fun ξ => freeElectricAmplitude u ξ i j
@@ -149,15 +150,27 @@ private theorem freeAmplitude_integrable (m : Bool) (u : CoreTensor) (i j : Axis
   have hcompact : HasCompactSupport F :=
     hK.of_isClosed_subset isClosed_closure (closure_minimal
       (fun ξ hξ => by by_contra hn; exact hξ (hzero ξ hn)) hK.isClosed)
-  exact hcont.integrable_of_hasCompactSupport hcompact
+  exact ⟨hcont, hcompact⟩
+
+theorem freeElectricAmplitude_regular (u : CoreTensor) (i j : Axis) :
+    Continuous (fun ξ => freeElectricAmplitude u ξ i j) ∧
+      HasCompactSupport (fun ξ => freeElectricAmplitude u ξ i j) :=
+  freeAmplitude_regular false u i j
+
+theorem freeMagneticAmplitude_regular (u : CoreTensor) (i j : Axis) :
+    Continuous (fun ξ => freeMagneticAmplitude u ξ i j) ∧
+      HasCompactSupport (fun ξ => freeMagneticAmplitude u ξ i j) :=
+  freeAmplitude_regular true u i j
 
 theorem freeElectricAmplitude_integrable (u : CoreTensor) (i j : Axis) :
     Integrable (fun ξ => freeElectricAmplitude u ξ i j) :=
-  freeAmplitude_integrable false u i j
+  (freeElectricAmplitude_regular u i j).1.integrable_of_hasCompactSupport
+    (freeElectricAmplitude_regular u i j).2
 
 theorem freeMagneticAmplitude_integrable (u : CoreTensor) (i j : Axis) :
     Integrable (fun ξ => freeMagneticAmplitude u ξ i j) :=
-  freeAmplitude_integrable true u i j
+  (freeMagneticAmplitude_regular u i j).1.integrable_of_hasCompactSupport
+    (freeMagneticAmplitude_regular u i j).2
 
 #print axioms coreFiberTT
 #print axioms freeMagneticAmplitude_integrable
