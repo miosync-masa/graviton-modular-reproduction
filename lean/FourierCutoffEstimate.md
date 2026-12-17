@@ -46,7 +46,44 @@ quantity tending to zero by rapid decay. Dominated convergence also
 handles the part of the error coming from multiplying the uncut image
 by $m_s-1$.
 
-Completing the bound in Lean requires formalizing these estimates and
-deriving the polar-profile hypotheses from the actual compactly supported
-spacetime curvature smearing. The local pairing with the
+The cutoff derivative estimates and the implication from Cartesian
+weighted-jet rates to graph convergence are formalized in
+[`FourierCutoffBounds.lean`](FourierCutoffBounds.lean). The remaining
+physical input is to derive the required jet hypotheses from the actual
+compactly supported spacetime curvature smearing. The local pairing with the
 given generator is a separate operator-identification step.
+
+## From spacetime curvature tests to the jet hypotheses (paper argument)
+
+Use the paper's electric and magnetic equal-time smearing formulas and
+the positive time translation $e^{itD}$. For compactly supported smooth
+spacetime electric and magnetic tests $f,g$, denote their full Fourier
+transforms by $\widehat f,\widehat g$ in the convention with negative
+Fourier exponent. Put $q(\xi)=(-|\xi|,\xi)$, $\omega=\xi/|\xi|$, and let
+$C(\omega)$ be the curl symbol divided by $p$. Time integration in the
+equal-time formulas gives
+$$
+F(\xi)=p^{3/2}\bigl[
+\Pi(\omega)\widehat f(q(\xi))
++i C(\omega)\Pi(\omega)\widehat g(q(\xi))\bigr].
+$$
+The negative sign in the temporal argument is from $e^{itD}$; reversing
+the time-Fourier convention reverses that sign and leaves the estimate
+unchanged. Here $f,g$ are the electric and magnetic component tests of the
+curvature smear. The contraction and the curl symbol act on tensor
+components, not on the frequency argument $q(\xi)$.
+
+The full transforms are Schwartz. The first derivatives of $q$ are
+bounded and its diagonal second derivatives are $O(r^{-1})$; also
+$|q(\xi)|=\sqrt{2}\,r$. The chain rule gives, for each restricted Schwartz
+factor, bounded values and first derivatives at zero and second
+derivatives $O(r^{-1})$. All three decay rapidly at infinity. Projectors
+and the normalized curl are smooth functions of $\omega$, with first
+and second Cartesian derivatives $O(r^{-1})$ and $O(r^{-2})$.
+Multiplying by $p$ for $W$ gives the endpoint rates used by
+`WeightedJet`: $O(r)$ at zero and, in particular, $O(r^{-2})$ at
+infinity. The uncut input $F$ is square integrable by its $O(r^{3/2})$
+behavior and its rapid decay. Finite complex linear combinations preserve
+these estimates. This computation specifies the remaining Lean bridge
+from compactly supported spacetime test tensors to the proven graph
+approximation theorem.

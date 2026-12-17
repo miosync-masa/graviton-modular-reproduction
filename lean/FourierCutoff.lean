@@ -16,7 +16,7 @@ namespace Graviton.SchwartzFourier
 def cutD (i : Axis) (f : Space → ℂ) (ξ : Space) : ℂ :=
   fderiv ℝ f ξ (basis i)
 
-private theorem cutD_mul (i : Axis) {f g : Space → ℂ} {ξ : Space}
+theorem cutD_mul (i : Axis) {f g : Space → ℂ} {ξ : Space}
     (hf : DifferentiableAt ℝ f ξ) (hg : DifferentiableAt ℝ g ξ) :
     cutD i (fun z => f z * g z) ξ = cutD i f ξ * g ξ + f ξ * cutD i g ξ := by
   unfold cutD
@@ -28,7 +28,7 @@ private theorem cutD_diff (i : Axis) {f : Space → ℂ} (hf : ContDiff ℝ ∞ 
     Differentiable ℝ (cutD i f) := by
   exact ((hf.fderiv_right (m := 1) (by norm_num; exact WithTop.coe_le_coe.mpr le_top)).clm_apply contDiff_const).differentiable (by simp)
 
-private theorem cutD₂_mul (i : Axis) {f g : Space → ℂ} (hf : ContDiff ℝ ∞ f)
+theorem cutD₂_mul (i : Axis) {f g : Space → ℂ} (hf : ContDiff ℝ ∞ f)
     (hg : ContDiff ℝ ∞ g) (ξ : Space) :
     cutD i (cutD i (fun z => f z * g z)) ξ =
       cutD i (cutD i f) ξ * g ξ + 2 * cutD i f ξ * cutD i g ξ +

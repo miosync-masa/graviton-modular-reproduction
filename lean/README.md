@@ -242,5 +242,17 @@ physical curvature vectors, or identify the image with the conformal
 generator. [The accompanying analytic estimate](FourierCutoffEstimate.md)
 derives a majorant, conditional on the polar-profile derivative bounds.
 
+
+`FourierCutoffBounds.lean` proves the uniform first- and second-order
+bounds for the explicit cutoffs. For the Cartesian weighted jet of the
+projected inner half-power, order r at zero and order r⁻² at infinity
+suffice: the theorem derives a square-integrable majorant, proves
+integrability of the uncut image, and takes the limit of both graph
+entries in the nine-component Fourier Hilbert sum. No L² input for the
+operator images is assumed. To apply the theorem to the local flow
+core, the endpoint jet bounds must still be derived from the actual
+spacetime curvature smearing. The local pairing with the conformal
+generator remains separate.
+
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
