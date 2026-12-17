@@ -1,18 +1,17 @@
-# Section 5 formalization seed
+# Section 5 formalization
 
-This branch begins the formalization of Lemma 5.1 in the graviton paper. It uses Lean core only; the toolchain is pinned in this directory. With Elan installed:
+This directory formalizes the algebraic and differential parts of the first two identities of Lemma 5.1. It uses only Lean core. The pinned toolchain is selected by Elan when run from this directory:
 
 ```sh
 cd lean
-lean Section5.lean
+lean -o Section5.olean Section5.lean
+LEAN_PATH=. lean Differential.lean
 ```
 
-## What is checked
+- `Section5.lean`: the explicit matrix TT projector, linearity and idempotence, the kernel for symmetric longitudinal modes, the Levi-Civita contraction, and the electric product identity on jets.
+- `Differential.lean`: three commuting derivations on a commutative ring. The output of the corrected weighted Laplacian is proved symmetric, divergence-free and trace-free (`correctedL_TT`). The electric remainder is derived from those same derivations, not from a separately prescribed jet: the Laplacian product rule contributes +3c T, the symmetric-gradient correction contributes −2c T, and the result is the local expression plus c T. The theorem `electric_remainder_TT` proves that this whole result is TT.
+- `projected_weightedL` and `projected_electric` conclude the projected equations assuming only the structural projector laws (additivity, fixes TT, annihilates symmetric gradients). `mode_projected_electric` instead uses the explicit matrix projector of `Section5.lean`, given the three transform laws in `Mode`.
 
-- The explicit three-dimensional transverse-traceless projector is linear, sends symmetric tensors to transverse-traceless symmetric tensors, fixes that subspace, and is idempotent. It kills a symmetric longitudinal tensor in the same unit Fourier direction.
-- The Levi-Civita contraction underlying the curl calculation is checked for all indices.
-- At the level of algebraic jets, with Hessian of the lapse equal to `-c I` and Laplacian equal to `-3c`, the Laplacian product rule contributes `+3c T` and the symmetric-gradient correction contributes `-2c T`. The surviving undifferentiated term is `+c T`, with `c = 1/R` for the ball. This theorem is over a characteristic-zero field; it is not a numerical test on sampled rational inputs.
+The remaining analytic step is to instantiate the interfaces on the concrete Schwartz core: prove the TT and symmetric-gradient Fourier-symbol identifications, the commutation of the projector with the Laplacian, and the required support/domain facts. In particular, the verified projected electric formula here has the Laplacian **inside** the projection. The magnetic identity, Hamiltonian flow, and modular theorem are not claimed at this stage.
 
-The file does not identify position-space jets with a Fourier-mode tensor. In particular, the proof does not yet show that the corrected differential expression is TT on the stated Schwartz core or that the actual Fourier transform carries the symmetric gradient to the longitudinal tensors used here. These are the next steps for the projected electric identity. The magnetic identity, Hamiltonian flow, operator domains, and modular theorem are outside this milestone.
-
-The printed axiom checks on the main declarations list only Lean's standard logical axioms; there are no admitted proofs or additional physical axioms in this file.
+The commands above were tested with Lean 4.24.0. The printed axiom checks list only `propext`, `Classical.choice`, and `Quot.sound`. There are no admitted proofs or Hilbert-space or modular-theoretic axioms.
