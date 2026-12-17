@@ -9,7 +9,7 @@ open MeasureTheory Filter Complex
 
 namespace Graviton.SchwartzFourier
 
-private theorem ft_conj_swap (f : Space → ℂ) (ξ : Space) :
+theorem ft_conj_swap (f : Space → ℂ) (ξ : Space) :
     𝓕 (fun x => conj (f x)) ξ = conj (𝓕⁻ f ξ) := by
   rw [Real.fourierIntegral_eq', Real.fourierIntegralInv_eq', ← integral_conj]
   apply integral_congr_ae
