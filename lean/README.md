@@ -150,9 +150,8 @@ Section 5 on the stated TT core.
   the critical inverse-square potential on an explicit interval.
   A comparison using the Wronskian then forces any real solution with
   the displayed matching initial data to dominate `x^(-1/2)`.
-  Its square is not integrable. The existence of that solution on the
-  whole punctured interval is a separate obligation, not assumed as an
-  axiom. At infinity, two real solutions with finite weighted
+  Its square is not integrable. The actual existence of a solution
+  supplying those matching data is established below. At infinity, two real solutions with finite weighted
   derivative energy and finite L² mass have zero Wronskian, because a
   nonzero constant Wronskian would force an integrable majorant of
   `1/x`. The finite-interval cutoff identity is also verified.
@@ -164,9 +163,20 @@ Section 5 on the stated TT core.
   derivative-integrability hypothesis. In particular, a nondegenerate
   fundamental pair for the sector cannot consist of two L² solutions.
 
-The global angular decomposition and its spectral completeness,
-the full limit-point and essential-self-adjointness conclusions of
-Proposition 6.2, and the modular identification are not claimed here.
+- `RadialInitialValue.lean`: constructs a real solution for arbitrary
+  initial position and derivative at any positive point, for every
+  potential continuous on the positive half-line. On each compact
+  interval, Picard–Lindelöf is applied to a clipped system and a
+  Grönwall bound removes the clipping. Overlap uniqueness gives one
+  solution on the entire open half-line. The sector therefore has an
+  actual non-L² zero-energy witness in every left neighborhood of zero,
+  and a non-L² witness at infinity from a fundamental pair with
+  Wronskian one at its initial point.
+
+The endpoint witness statements are at the ODE level. The abstract
+Weyl criterion and its connection to essential self-adjointness, the
+global angular decomposition and spectral completeness, and the modular
+identification are not claimed here.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
