@@ -183,8 +183,20 @@ Section 5 on the stated TT core.
   solution on the corresponding interval.
 
 This verifies Weyl's at-most-one condition at both endpoints at the
-ODE level. Essential self-adjointness of the minimal operator and the
-global closure argument, angular completeness and the modular
+ODE level.
+
+- `RadialMinimal.lean`: places the radial Schrödinger expression on
+  the actual complex half-line L² space. Smooth compact tests have
+  unique representatives and a dense image. The proof uses integration
+  by parts for symmetry and the fundamental lemma for density.
+  Mathlib's partial linear maps give the adjoint and the closed minimal
+  operator. The adjoint graph is characterized by the weak equation
+  against the same compact tests. The sign and scale connecting the
+  Schrödinger expression to the paper's Liouville normal expression are
+  checked explicitly.
+
+The passage from the weak adjoint equation to classical solutions,
+essential self-adjointness, angular completeness, and the modular
 identification are not claimed here.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
