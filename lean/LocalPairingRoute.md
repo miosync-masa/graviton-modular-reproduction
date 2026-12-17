@@ -214,3 +214,21 @@ orthogonality. The scalar factor Ω_{-s} also needs the change of
 variables with Jacobian Ω_s^4 and the reciprocal-scale identity.
 The numerical finite-field checks are not proofs of these test
 identities or of the uniform L¹ Taylor estimates.
+
+`FiniteCurvatureTests.lean` implements the inverse-flow formula using
+the scalar scale and the finite spin matrix on the bilinear dual
+P−iQ. It zero-extends outside the diamond. Over a bounded parameter
+interval, the forward flow of the original compact support lies in
+one compact subset of the open diamond. This controls the extension
+across the boundary and yields a jointly smooth real symmetric
+Schwartz test path.
+
+`FiniteTestTaylor.lean` obtains an O(s²) L¹ remainder by twice using
+the mean value estimate on a fixed compact support. Symmetry of the
+second Fréchet derivative commutes the parameter derivative past the
+four chart-time derivatives needed in the Fourier estimate.
+`FiniteTestStrong.lean` applies this to the explicit finite path and
+proves its derivative after smearing in the physical Hilbert norm.
+This does not by itself show that the formula is the transpose of a
+geometric Weyl pullback or that the smear is covariant under the
+physical conformal representation.
