@@ -154,3 +154,15 @@ and covariance, and the corresponding generator/domain inputs are
 not constructed by this step. In particular the final equality of
 closed operators and the identification with Hislop's realization
 are not asserted by the Fourier-space construction alone.
+
+`DiamondTestTransport.lean` starts the geometric transpose. For the
+quadratic diamond vector in the actual spacetime chart, each of the
+four diagonal derivatives is σ = −t/R, so div ξ = 4σ. Taking the
+normalized field-side scalar weight +3σ as input, the scalar compact
+test action is −ξ·∂ − σ. The theorem proves the integral transposition
+against C¹ fields and that the test action preserves its support.
+The symmetric boost is skew under the bilinear tensor contraction;
+the E/B block, which exchanges fields with opposite signs, is
+therefore its own transpose. These are infinitesimal calculations:
+they do not identify the finite geometric action or show the strong
+derivative of a smeared finite-flow test path.
