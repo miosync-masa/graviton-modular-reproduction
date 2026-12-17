@@ -25,7 +25,7 @@ private theorem modeProject_scale (n : Vec ℂ) (T : Tensor ℂ) (c : ℂ) (i j 
   simp only [project, tr, scalar, col, row, dot, sum3]
   ring
 
-private theorem modeProject_core (T : CoreTensor) (ξ : Space) (i j : Axis) :
+theorem modeProject_core (T : CoreTensor) (ξ : Space) (i j : Axis) :
     ft (ballProjector T i j).val ξ =
       project (unitDirection ξ) (fun a b => ft (T a b).val ξ) i j := by
   change ftTensor (pack (ballProjector T)).val ξ i j = _

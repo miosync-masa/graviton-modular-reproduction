@@ -1,8 +1,8 @@
 # Formalization on the Schwartz TT core
 
 This directory formalizes Lemma 5.1 (equations 5.2–5.5), Proposition 5.2,
-and Lemma 5.3 on the compact-frequency Schwartz TT core, and starts the
-one-particle operator calculation in Lemma 6.1. The Lean toolchain is fixed by
+and Lemma 5.3 on the compact-frequency Schwartz TT core, and the
+one-particle calculation in Lemma 6.1 on that same core. The Lean toolchain is fixed by
 `lean-toolchain`; the Mathlib revision is fixed by `lakefile.toml` and
 `lake-manifest.json`.
 
@@ -130,8 +130,14 @@ Section 5 on the stated TT core.
   paper's complex coordinate. The two diagonal energy contributions
   agree with the quadratic Hamiltonian with its original normalization.
 
-The cancellation of the mixed terms in the complex-coordinate energy
-(on real initial data), essential self-adjointness, and the modular
+- `OneParticleReality.lean`: identifies position-space reality with
+  Hermitian symmetry under frequency reversal. The radial powers, the
+  weighted Laplacian and the explicit TT projector preserve reality.
+  For real canonical data this kills the mixed energy terms exactly.
+  The complex L² pairing gives the paper's unscaled energy identity;
+  the real-valued energy also has the stated √(κ/ħ) normalization.
+
+Essential self-adjointness (Proposition 6.2) and the modular
 identification are not claimed here.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
