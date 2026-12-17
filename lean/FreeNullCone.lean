@@ -13,7 +13,7 @@ namespace Graviton.SchwartzFourier
 def angularRotation (n : Vec ℂ) : Tensor ℂ →ₗ[ℂ] Tensor ℂ :=
   (-I) • unitCurl n
 
-private theorem angularRotation_apply (n : Vec ℂ) (S : Tensor ℂ) (i j : Axis) :
+theorem angularRotation_apply (n : Vec ℂ) (S : Tensor ℂ) (i j : Axis) :
     angularRotation n S i j = sum3 (fun a => sum3 (fun b => eps i a b * n a * S b j)) := by
   let u := sum3 (fun a => sum3 (fun b => eps i a b * n a * S b j))
   change -I * (I * u) = u
@@ -53,5 +53,41 @@ theorem projected_null_cone_symbol (n : Vec ℂ) (hn : dot n n = 1)
 
 #print axioms angularRotation_sq
 #print axioms projected_null_cone_symbol
+
+def symTensor (S : Tensor ℂ) : Tensor ℂ :=
+  fun i j => (S i j + S j i) / 2
+
+set_option maxHeartbeats 1800000 in
+/-- Apply the symmetric curl before projecting, or the ordinary curl
+after projecting. The projected input carries the same spin-two curl. -/
+theorem project_sym_rotation (n : Vec ℂ) (hn : dot n n = 1)
+    (S : Tensor ℂ) (hS : ∀ i j, S i j = S j i) :
+    project n (symTensor (angularRotation n S)) =
+      angularRotation n (project n S) := by
+  have hJ (T : Tensor ℂ) (i j : Axis) : angularRotation n T i j =
+      sum3 (fun a => sum3 (fun b => eps i a b * n a * T b j)) := by
+    let u := sum3 (fun a => sum3 (fun b => eps i a b * n a * T b j))
+    change -I * (I * u) = u
+    rw [← mul_assoc, neg_mul, Complex.I_mul_I, neg_neg, one_mul]
+  funext i j
+  have hx := (show S z x = S x z from hS z x)
+  have hy := (show S y x = S x y from hS y x)
+  have hz := (show S z y = S y z from hS z y)
+  simp only [dot, sum3] at hn
+  cases i <;> cases j <;>
+    simp only [project, hJ, symTensor, row, col, scalar, dot, tr, sum3, eps, delta,
+      hx, hy, hz, if_pos, if_neg, reduceCtorEq, not_false_eq_true,
+      zero_mul, one_mul, neg_mul, add_zero, zero_add]
+  · ring
+  · linear_combination ((S x z * n x + S y z * n y + S z z * n z) / 2) * hn
+  · linear_combination -((S x y * n x + S y y * n y + S y z * n z) / 2) * hn
+  · linear_combination -((S x z * n x + S y z * n y + S z z * n z) / 2) * hn
+  · ring
+  · linear_combination ((S x x * n x + S x y * n y + S x z * n z) / 2) * hn
+  · linear_combination ((S x y * n x + S y y * n y + S y z * n z) / 2) * hn
+  · linear_combination -((S x x * n x + S x y * n y + S x z * n z) / 2) * hn
+  · ring
+
+#print axioms project_sym_rotation
 
 end Graviton.SchwartzFourier

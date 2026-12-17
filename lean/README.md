@@ -302,9 +302,12 @@ adjoint relation. `ConformalVariation.lean` feeds compact residual tests
 and matching slice data to the uniqueness theorem, and transports field
 equality through compact smearing. `ConformalCoreSlice.lean` checks
 the concrete canonical velocity against the slice coefficients.
-`FreeNullCone.lean` gives the projected symbol cancellation for the free
-null test. The geometric test-action and smearing identities remain
-explicit inputs; the concrete generator identity is not yet claimed.
+`FreeNullCone.lean` gives the angular projection identity and the
+projected symbol cancellation. `FreeNullTest.lean` proves the
+actual spacetime equation-transpose test has zero smear, and
+preserves symmetry and support. The geometric test-action and
+inner-product identifications remain explicit inputs; the concrete
+generator identity is not yet claimed.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.

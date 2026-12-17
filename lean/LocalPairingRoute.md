@@ -96,12 +96,18 @@ the geometric coefficients to the actual corrected Hamiltonian
 velocity on the annular core, in the same coordinate in which the
 velocity is `-i k_R u`.
 
-`FreeNullCone.lean` proves the algebraic cancellation of the projected
-equation-transpose symbol, using the negative time frequency and the
-magnetic sign. The full null-test identity still needs the projection
-of symmetric curl and the Fourier derivative of the actual spacetime
-test action. The comparison theorem leaves the conformal residual
-transposition, the identification of the free spacetime evolution
-with canonical slice data, and the real smearing/inner-product
-identifications explicit. It does not claim the concrete generator
-or closure identity.
+`FreeNullCone.lean` proves that TT projection commutes with the
+symmetrized angular curl and that the projected equation-transpose
+symbol cancels. `FreeNullTest.lean` takes actual spacetime Schwartz
+derivatives in the chart of the time-smearing theorem, verifies the
+negative time frequency and the spatial symbols, and proves that the
+transpose test has zero curvature smear, including at zero momentum
+and in the Fourier Hilbert sum. The transpose preserves symmetry and
+a common closed support, and so applies to smooth tests compactly
+supported in the open diamond.
+
+What remains is to instantiate the geometric test flow and its
+infinitesimal field/test transposition, and to identify the pairing
+on the free spacetime fields with the real part of the one-particle
+inner product. The concrete generator pairing and closure identities
+are not yet claimed.
