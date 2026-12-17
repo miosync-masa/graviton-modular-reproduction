@@ -94,11 +94,21 @@ lake build
   It gives the unprojected pairings with ½ L_N h and
   2(Np − R⁻¹ D⁻²p), including the overall κ normalization.
 
-The induced-flow assertion starts with the explicit Hamilton equations;
-the first-variation theorem starts independently with the integral.
-What remains is their identification via the reduced symplectic form
-and TT orthogonality in L², uniqueness of the quadratic form, and the
-operator and modular conclusions.
+- `CoreParseval.lean`: proves preservation of the real L² pairing on
+  Schwartz functions using Fourier inversion, conjugation, and the
+  Fourier-integral interchange. The explicit TT matrix projector can
+  consequently be removed from either slot of the spatial L² pairing
+  when the other slot is TT.
+- `ReducedHamiltonian.lean`: identifies the actual first variation with
+  the reduced symplectic pairing of the explicit velocity against all
+  TT variations. It proves uniqueness of the TT velocity when κ is
+  nonzero and uniqueness of the normalized quadratic form generating
+  the stated Weyl flow. Nondegeneracy uses the actual L² norm, and
+  uniqueness of the form uses its degree-two scaling along each ray.
+
+This completes the quadratic Hamiltonian statement of Proposition 5.2
+on the stated TT core. The self-adjointness and modular conclusions are
+separate and are not claimed here.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
