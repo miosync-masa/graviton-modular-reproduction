@@ -85,9 +85,23 @@ data on the initial open ball. No equation is imposed where the
 cutoff is inactive. Time reversal changes the sign of the magnetic
 field, so the same estimate also proves uniqueness in the past half.
 
-`LocalPairing.lean`
-checks differentiated covariance on null tests and extends the real
-pairing on smear generators to the complex formal-adjoint relation.
-The actual free null-test derivation, local geometric slice and
-spacetime transposition are separate obligations. The concrete
-generator and closure identities are not claimed.
+`ConformalVariation.lean` verifies the electric and magnetic
+Lie-derivative signs on the initial slice. It promotes vanishing
+integrals against compact scalar tests to the classical symmetric
+E/B equations and feeds those equations and matching slice data to
+the two-sided uniqueness theorem. It then transfers the equality
+of the local fields through real compact spacetime smearing to the
+abstract formal-adjoint condition. `ConformalCoreSlice.lean` matches
+the geometric coefficients to the actual corrected Hamiltonian
+velocity on the annular core, in the same coordinate in which the
+velocity is `-i k_R u`.
+
+`FreeNullCone.lean` proves the algebraic cancellation of the projected
+equation-transpose symbol, using the negative time frequency and the
+magnetic sign. The full null-test identity still needs the projection
+of symmetric curl and the Fourier derivative of the actual spacetime
+test action. The comparison theorem leaves the conformal residual
+transposition, the identification of the free spacetime evolution
+with canonical slice data, and the real smearing/inner-product
+identifications explicit. It does not claim the concrete generator
+or closure identity.
