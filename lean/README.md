@@ -199,5 +199,21 @@ The passage from the weak adjoint equation to classical solutions,
 essential self-adjointness, angular completeness, and the modular
 identification are not claimed here.
 
+## Invariant-flow shortcut (operator lemmas)
+
+`FlowClosure.lean` gives an alternative abstract route. For a known
+self-adjoint generator, density of a single shifted range of its
+restriction gives a graph core. A weak pairing identity on that graph core
+places the symmetric test operator inside the generator. If the graph
+core also lies in the test operator's graph closure, the two closures
+agree. The approximation lemma requires convergence of both entries
+and specifies the limiting operator value.
+
+These are conditional operator lemmas, not the identification with the
+conformal generator. The local spacetime pairing, transport and
+cyclicity on the chosen invariant core, and the physical Fourier-cutoff
+bounds must be supplied separately. The shortcut does not use the
+radial endpoint analysis or angular spectral completeness.
+
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
