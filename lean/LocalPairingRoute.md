@@ -69,15 +69,20 @@ well identifies real parts. Extend from the real smear generators to
 their complex span by sesquilinearity. This is the formal adjoint
 condition in FlowShortcut.
 
-**Formalization status.** LocalEnergy checks the curl flux identity and
-its symmetric contraction, the flux bound by the energy, the choice of
-a positive interior weight, differentiation under an integrable
-dominator, and removal of the divergence term on a fixed box with
-vanishing face values. The weighted balance then implies pointwise
-uniqueness in the forward open diamond.
-LocalPairing checks the differentiation of the null-test identity
-from covariance and the extension of the real pairing on smear generators to the full
-complex formal-adjoint relation. The actual free null-test derivation, local
-geometric slice/transposition, and verification of the balance and its analytic hypotheses for the
-actual smooth local fields are
-not yet Lean results. The concrete closure identity is not claimed.
+**Formalization status.** `CurvatureEnergy.lean` derives the classical
+energy and flux identities from the pointwise symmetric E/B curl
+system. It differentiates the concrete cone weight, including where it
+switches off, and computes the pointwise weighted product rule for the
+difference of two fields. It also turns vanishing difference energy into
+equality of both fields. The final forward comparison theorem takes the
+weighted **integral** balance as input.
+
+`LocalEnergy.lean` supplies the fixed-box divergence step, dominated
+differentiation and the weighted uniqueness criterion. What remains
+on the analytic side is to instantiate those integral hypotheses for
+the compactly supported weighted difference. `LocalPairing.lean`
+checks differentiated covariance on null tests and extends the real
+pairing on smear generators to the complex formal-adjoint relation.
+The actual free null-test derivation, local geometric slice and
+spacetime transposition are separate obligations. The concrete
+generator and closure identities are not claimed.
