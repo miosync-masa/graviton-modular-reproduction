@@ -1,5 +1,6 @@
 import FreeFieldPairing
 import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 
 /-! Classical derivatives of the inverse-cone free curvature field. -/
 
@@ -120,6 +121,21 @@ private theorem inverseConeWave_fderiv_apply {g : Space → ℂ} (hg : Continuou
   · exact (inverseCone_derivative_majorant hg hgc).mono'
       (inverseCone_derivative_measurable hg w) (Eventually.of_forall (inverseCone_derivative_norm g w))
 
+/-- One further derivative only multiplies the compact annular amplitude
+by a continuous linear phase factor. -/
+theorem inverseConeWave_C2 {g : Space → ℂ} (hg : Continuous g) (hgc : HasCompactSupport g) :
+    ContDiff ℝ 2 (inverseConeWave g) := by
+  have h1 := inverseConeWave_C1 hg hgc
+  have hn : (2 : WithTop ℕ∞) = 1 + 1 := by norm_num
+  rw [hn, contDiff_succ_iff_fderiv_apply]
+  refine ⟨h1.differentiable (by simp), by simp, fun d => ?_⟩
+  have he : (fun w => fderiv ℝ (inverseConeWave g) w d) =
+      inverseConeWave (fun ξ => phaseExponent ξ d * g ξ) :=
+    funext fun w => inverseConeWave_fderiv_apply hg hgc w d
+  rw [he]
+  exact inverseConeWave_C1 ((continuous_phaseExponent.clm_apply continuous_const).mul hg)
+    hgc.mul_left
+
 @[simp] theorem phaseExponent_time (ξ : Space) :
     phaseExponent ξ (1,0) = -conePhase ξ := by
   simp [phaseExponent, phaseLinear, conePhase]
@@ -179,6 +195,16 @@ theorem freeElectricWave_C1 (u : CoreTensor) : ChartC1 (freeElectricWave u) :=
 
 theorem freeMagneticWave_C1 (u : CoreTensor) : ChartC1 (freeMagneticWave u) :=
   fun i j => inverseConeWave_C1 (freeMagneticAmplitude_regular u i j).1
+    (freeMagneticAmplitude_regular u i j).2
+
+theorem freeElectricWave_C2 (u : CoreTensor) (i j : Axis) :
+    ContDiff ℝ 2 (fun w => freeElectricWave u w i j) :=
+  inverseConeWave_C2 (freeElectricAmplitude_regular u i j).1
+    (freeElectricAmplitude_regular u i j).2
+
+theorem freeMagneticWave_C2 (u : CoreTensor) (i j : Axis) :
+    ContDiff ℝ 2 (fun w => freeMagneticWave u w i j) :=
+  inverseConeWave_C2 (freeMagneticAmplitude_regular u i j).1
     (freeMagneticAmplitude_regular u i j).2
 
 theorem freeWaves_curl_system (u : CoreTensor) (hu : TT (pack u).val) (w : SpacetimeFrequency) :
@@ -275,14 +301,14 @@ private theorem realWave_curl {F : ChartField} (hF : ChartC1 F)
   cases i <;> simp [fieldCurl, realWave_D hF, sum3, eps, Complex.add_re,
     Complex.ofReal_add, Complex.ofReal_neg]
 
-private theorem chartElectric_real_eq (u : CoreTensor) :
+theorem chartElectric_real_eq (u : CoreTensor) :
     realChart (freeElectricReal u) = realWave (freeElectricWave u) := by
   funext w i j
   change ((freeElectricWave u (eventToChart (eventCoords w)) i j).re : ℂ) = _
   rw [eventToChart_eventCoords]
   rfl
 
-private theorem chartMagnetic_real_eq (u : CoreTensor) :
+theorem chartMagnetic_real_eq (u : CoreTensor) :
     realChart (freeMagneticReal u) = realWave (freeMagneticWave u) := by
   funext w i j
   change ((freeMagneticWave u (eventToChart (eventCoords w)) i j).re : ℂ) = _
