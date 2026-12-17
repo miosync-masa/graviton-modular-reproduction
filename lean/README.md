@@ -82,10 +82,23 @@ lake build
   Weyl equation. Electric data determine the metric and magnetic data
   determine TT momentum on this core.
 
-The induced-flow assertion of Proposition 5.2 starts with the explicit
-Hamilton equations. This does not yet derive them by differentiating
-the integrated quadratic energy, prove uniqueness of that form, or
-establish self-adjointness or the modular theorem.
+- `CorePairing.lean`: realizes the real L² pairing of Schwartz components
+  as their integral; proves integration by parts, the weighted gradient
+  identity and symmetry of the inverse Laplacian without assuming a
+  Plancherel theorem for these identities.
+- `Variation.lean`: identifies the quadratic form with the integrated
+  gradient, momentum and inverse-Laplacian blocks of the paper, using
+  the real inner product on the complexified core. For real data this
+  is the ordinary real pairing. The explicit directional derivative is
+  proved along real affine lines by `integratedEnergy_firstVariation`.
+  It gives the unprojected pairings with ½ L_N h and
+  2(Np − R⁻¹ D⁻²p), including the overall κ normalization.
+
+The induced-flow assertion starts with the explicit Hamilton equations;
+the first-variation theorem starts independently with the integral.
+What remains is their identification via the reduced symplectic form
+and TT orthogonality in L², uniqueness of the quadratic form, and the
+operator and modular conclusions.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
