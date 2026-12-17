@@ -186,7 +186,7 @@ private theorem tt_smul (R : ℝ) (hR : R ≠ 0) (T : CoreTensor)
     change c • Graviton51.sum3 (fun i => (ballOps R hR).d i (T i j)) = 0
     rw [hT.div, smul_zero]
 
-private theorem tt_sub (R : ℝ) (hR : R ≠ 0) (S T : CoreTensor)
+theorem tt_sub (R : ℝ) (hR : R ≠ 0) (S T : CoreTensor)
     (hS : Graviton51.IsTT (ballOps R hR) S) (hT : Graviton51.IsTT (ballOps R hR) T) :
     Graviton51.IsTT (ballOps R hR) (S - T) := by
   refine ⟨?_, ?_, ?_⟩
