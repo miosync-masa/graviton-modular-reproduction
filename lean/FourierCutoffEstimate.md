@@ -48,10 +48,11 @@ by $m_s-1$.
 
 The cutoff derivative estimates and the implication from Cartesian
 weighted-jet rates to graph convergence are formalized in
-[`FourierCutoffBounds.lean`](FourierCutoffBounds.lean). The remaining
-physical input is to derive the required jet hypotheses from the actual
-compactly supported spacetime curvature smearing. The local pairing with the
-given generator is a separate operator-identification step.
+[`FourierCutoffBounds.lean`](FourierCutoffBounds.lean). The E/B formula and endpoint jet bounds are formalized in
+[`CurvatureSmearing.lean`](CurvatureSmearing.lean), using
+[`CurvatureCone.lean`](CurvatureCone.lean). The identification with the
+original spacetime integral and the local pairing with the given
+generator are separate steps.
 
 ## From spacetime curvature tests to the jet hypotheses (paper argument)
 
@@ -75,7 +76,8 @@ components, not on the frequency argument $q(\xi)$.
 
 The full transforms are Schwartz. The first derivatives of $q$ are
 bounded and its diagonal second derivatives are $O(r^{-1})$; also
-$|q(\xi)|=\sqrt{2}\,r$. The chain rule gives, for each restricted Schwartz
+$|q(\xi)|=\sqrt{2}\,r$ in the Euclidean norm (and $r$ in the
+product sup norm used in Lean). The chain rule gives, for each restricted Schwartz
 factor, bounded values and first derivatives at zero and second
 derivatives $O(r^{-1})$. All three decay rapidly at infinity. Projectors
 and the normalized curl are smooth functions of $\omega$, with first
@@ -84,6 +86,7 @@ Multiplying by $p$ for $W$ gives the endpoint rates used by
 `WeightedJet`: $O(r)$ at zero and, in particular, $O(r^{-2})$ at
 infinity. The uncut input $F$ is square integrable by its $O(r^{3/2})$
 behavior and its rapid decay. Finite complex linear combinations preserve
-these estimates. This computation specifies the remaining Lean bridge
-from compactly supported spacetime test tensors to the proven graph
-approximation theorem.
+these estimates. The Lean cone theorem uses spacetime Fourier Schwartz
+tensors as inputs and proves the endpoint estimates for this explicit E/B formula. The
+separate graph theorem still takes the input L² and TT membership as
+hypotheses.

@@ -254,5 +254,22 @@ core, the endpoint jet bounds must still be derived from the actual
 spacetime curvature smearing. The local pairing with the conformal
 generator remains separate.
 
+## Curvature smearing on the massless cone
+
+`CurvatureCone.lean` restricts spacetime Fourier Schwartz tests to the
+massless cone and proves rapid decrease of their weighted Cartesian
+derivatives through second order, without assuming that the restriction
+is Schwartz at the apex. Positive-ray homogeneity controls the angular
+coefficients by bounding their jets on the compact unit sphere.
+
+`CurvatureSmearing.lean` implements the paper's electric/magnetic cone
+formula. The projected inner half-power is an explicit finite sum of degree-one coefficients times
+restricted spacetime Schwartz tests. Its endpoint estimates therefore
+follow from the cone bounds and feed the graph-approximation theorem.
+The graph theorem takes the profile's ambient L² and TT membership as
+inputs. The construction starts with the momentum-space smearing
+formula; the spacetime integration identity and the local pairing with
+the conformal generator are not formalized here.
+
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
