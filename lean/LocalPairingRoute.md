@@ -177,3 +177,18 @@ all parameters. The inverse-flow scalar test path has the previous
 scalar transpose as its pointwise derivative in the smearing chart.
 Finite Lorentz mixing, the conformal Jacobian for the full tensor
 transpose, and differentiation in the one-particle norm are separate.
+
+`DiamondFiniteMixing.lean` constructs the nonsingular Cartesian radial
+spin matrix on E+iB, verifies complex orthogonality, symmetry/trace
+preservation and the finite Hermitian transpose, and differentiates at
+the identity to recover both signed boost terms. The identification
+with the normalized Jacobian pullback of the spacetime Weyl tensor is
+not assumed proved by this matrix calculation.
+
+`SmearingStrongDerivative.lean` gives a componentwise Taylor remainder
+criterion for a strong derivative in the physical Fourier Hilbert
+completion, applied to the actual curvature smearing. The test itself
+and its fourth time derivative control the cone profile through L¹
+norms, providing a route from compact-test Taylor remainders to this
+criterion. This is distinct from proving the required uniform Taylor
+bounds for the full finite geometric test path.
