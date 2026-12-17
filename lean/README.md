@@ -292,8 +292,10 @@ generator remains separate.
 comparison. `LocalEnergy.lean` proves the fixed-box divergence step
 and the weighted forward uniqueness criterion. `CurvatureEnergy.lean`
 derives the pointwise weighted balance for the symmetric E/B equations,
-including the actual cone cutoff. Its forward comparison still requires
-the integrated balance. `LocalPairing.lean`
+including the actual cone cutoff. `CurvatureIntegral.lean` integrates
+that balance and proves two-sided diamond uniqueness for ambient C¹
+fields with the equations assumed only on the open diamond.
+`LocalPairing.lean`
 proves the differentiated covariance identity for null tests and the
 extension from real pairings on smear generators to the complex formal
 adjoint relation. These lemmas do not assert the concrete generator
