@@ -106,8 +106,28 @@ and in the Fourier Hilbert sum. The transpose preserves symmetry and
 a common closed support, and so applies to smooth tests compactly
 supported in the open diamond.
 
-What remains is to instantiate the geometric test flow and its
-infinitesimal field/test transposition, and to identify the pairing
-on the free spacetime fields with the real part of the one-particle
-inner product. The concrete generator pairing and closure identities
-are not yet claimed.
+`CurvatureTestTranspose.lean` proves the full componentwise
+test transpose by compact integration by parts. In the spatial curl,
+the minus from integration by parts cancels the Levi-Civita index
+exchange. A localized compact test pair stays localized under the
+transpose. `CurvatureResidualProbe.lean` uses symmetric component
+probes to recover the pointwise real residual from its vanishing
+weak pairings.
+
+`CurvaturePairing.lean` connects the spacetime smearing chart to the
+real fields and proves `local_generator_pairing`. The theorem takes
+the geometric test action and its field/test transposition, the
+one-particle smearing/inner-product representation, and the matching
+free initial data as explicit inputs. The proof uses the actual
+free null tests and tensor transpose to derive the weak equation,
+the compact test probes to get the classical equation, and the
+two-sided diamond uniqueness theorem to conclude the complex local
+formal-adjoint identity. It does not assume this identity or that the
+annular vectors are in the domain of the conformal generator.
+
+To apply the theorem to the paper's specific realization, those
+geometric and representation inputs must be instantiated, including
+the actual conformal test action and the identification of the free
+smearing with the real inner product. The statement is on an abstract
+physical Hilbert space embedded in the Fourier sum, not a claim of
+density of the TT subspace in the nine-component ambient space.

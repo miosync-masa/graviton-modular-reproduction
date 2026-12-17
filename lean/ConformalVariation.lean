@@ -106,17 +106,17 @@ def electricResidual (E B : CurvatureEnergy.Field) (q : Event) : Tensor ℝ :=
 def magneticResidual (E B : CurvatureEnergy.Field) (q : Event) : Tensor ℝ :=
   fun i j => timeJet B q i j + symmetricPart (curl (spaceJet E q)) i j
 
-private theorem c1_component {E : CurvatureEnergy.Field} (h : ContDiff ℝ 1 (Function.uncurry E))
+theorem c1_component {E : CurvatureEnergy.Field} (h : ContDiff ℝ 1 (Function.uncurry E))
     (i j : Axis) : ContDiff ℝ 1 (fun q : Event => E q.1 q.2 i j) :=
   (contDiff_pi.mp ((contDiff_pi.mp h) i)) j
 
-private theorem time_jet_hasDerivAt {E : CurvatureEnergy.Field}
+theorem time_jet_hasDerivAt {E : CurvatureEnergy.Field}
     (h : ContDiff ℝ 1 (Function.uncurry E)) (q : Event) (i j : Axis) :
     HasDerivAt (fun s => E s q.2 i j) (timeJet E q i j) q.1 := by
   have ht : ContDiff ℝ 1 (fun s : ℝ => (s,q.2)) := contDiff_id.prodMk contDiff_const
   exact ((c1_component h i j).comp ht).differentiable (by decide) q.1 |>.hasDerivAt
 
-private theorem space_jet_hasDerivAt {E : CurvatureEnergy.Field}
+theorem space_jet_hasDerivAt {E : CurvatureEnergy.Field}
     (h : ContDiff ℝ 1 (Function.uncurry E)) (q : Event) (a i j : Axis) :
     HasDerivAt (fun s : ℝ => E q.1 (q.2 + s • axisUnit a) i j)
       (spaceJet E q a i j) (0 : ℝ) := by
@@ -124,10 +124,10 @@ private theorem space_jet_hasDerivAt {E : CurvatureEnergy.Field}
     contDiff_const.prodMk (contDiff_const.add (contDiff_id.smul contDiff_const))
   exact ((c1_component h i j).comp ht).differentiable (by decide) 0 |>.hasDerivAt
 
-private def coordJet (E : CurvatureEnergy.Field) (d q : Event) (i j : Axis) : ℝ :=
+def coordJet (E : CurvatureEnergy.Field) (d q : Event) (i j : Axis) : ℝ :=
   fderiv ℝ (fun v : Event => E v.1 v.2 i j) q d
 
-private theorem coordJet_eq_time {E : CurvatureEnergy.Field}
+theorem coordJet_eq_time {E : CurvatureEnergy.Field}
     (h : ContDiff ℝ 1 (Function.uncurry E)) (q : Event) (i j : Axis) :
     coordJet E (1,0) q i j = timeJet E q i j := by
   have ha : HasDerivAt (fun s : ℝ => (s,q.2)) (1,0) q.1 := (hasDerivAt_id q.1).prodMk
@@ -135,7 +135,7 @@ private theorem coordJet_eq_time {E : CurvatureEnergy.Field}
   have hh := ((c1_component h i j).differentiable (by decide) q).hasFDerivAt
   exact (hh.comp_hasDerivAt_of_eq q.1 ha (by cases q; rfl)).deriv.symm
 
-private theorem coordJet_eq_space {E : CurvatureEnergy.Field}
+theorem coordJet_eq_space {E : CurvatureEnergy.Field}
     (h : ContDiff ℝ 1 (Function.uncurry E)) (q : Event) (a i j : Axis) :
     coordJet E (0,axisUnit a) q i j = spaceJet E q a i j := by
   have ha : HasDerivAt (fun s : ℝ => (q.1,q.2 + s • axisUnit a)) (0,axisUnit a) 0 :=
