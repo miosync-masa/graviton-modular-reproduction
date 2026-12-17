@@ -68,7 +68,7 @@ theorem kNorm_pos {ξ : Space} (hξ : ξ ≠ 0) : 0 < kNorm ξ :=
 
 def powerSymbol (a : ℝ) (ξ : Space) : ℂ := (kNorm ξ ^ a : ℝ)
 
-private theorem powerSymbol_smooth (a : ℝ) : ∀ ξ ≠ 0, ContDiffAt ℝ ∞ (powerSymbol a) ξ := by
+theorem powerSymbol_smooth (a : ℝ) : ∀ ξ ≠ 0, ContDiffAt ℝ ∞ (powerSymbol a) ξ := by
   intro ξ hξ
   have hn : ContDiffAt ℝ ∞ kNorm ξ := contDiffAt_const.mul (contDiffAt_norm ℝ hξ)
   exact Complex.ofRealCLM.contDiff.contDiffAt.comp ξ
