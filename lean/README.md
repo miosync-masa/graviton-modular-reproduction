@@ -209,6 +209,14 @@ core also lies in the test operator's graph closure, the two closures
 agree. The approximation lemma requires convergence of both entries
 and specifies the limiting operator value.
 
+The supplied `FlowCore.lean` proves the deficiency equation has only
+the zero solution on a dense norm-bounded invariant flow core.
+`FlowShortcut.lean` uses that result to prove density of the shifted range
+and to close the complete abstract argument. Once the weak pairing
+puts the test operator inside the given generator, the cutoff hypothesis
+only needs convergence of the images: the generator's closed graph
+identifies the limiting value.
+
 These are conditional operator lemmas, not the identification with the
 conformal generator. The local spacetime pairing, transport and
 cyclicity on the chosen invariant core, and the physical Fourier-cutoff
