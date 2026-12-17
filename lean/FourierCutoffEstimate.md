@@ -50,9 +50,10 @@ The cutoff derivative estimates and the implication from Cartesian
 weighted-jet rates to graph convergence are formalized in
 [`FourierCutoffBounds.lean`](FourierCutoffBounds.lean). The E/B formula and endpoint jet bounds are formalized in
 [`CurvatureSmearing.lean`](CurvatureSmearing.lean), using
-[`CurvatureCone.lean`](CurvatureCone.lean). The identification with the
-original spacetime integral and the local pairing with the given
-generator are separate steps.
+[`CurvatureCone.lean`](CurvatureCone.lean). [`CurvatureSpacetimeIntegral.lean`](CurvatureSpacetimeIntegral.lean) proves
+the spacetime integration identity, including the Fourier sign and the
+Lebesgue measure normalization. The local pairing with the conformal
+generator remains separate.
 
 ## From spacetime curvature tests to the jet hypotheses (paper argument)
 

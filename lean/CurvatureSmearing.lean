@@ -37,8 +37,8 @@ def unitCurl (n : Vec ℂ) : Tensor ℂ →ₗ[ℂ] Tensor ℂ where
     simp only [sum3, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
     ring
 
-private def angularE (n : Vec ℂ) : Tensor ℂ →ₗ[ℂ] Tensor ℂ := dirProject n
-private def angularB (n : Vec ℂ) : Tensor ℂ →ₗ[ℂ] Tensor ℂ :=
+def angularE (n : Vec ℂ) : Tensor ℂ →ₗ[ℂ] Tensor ℂ := dirProject n
+def angularB (n : Vec ℂ) : Tensor ℂ →ₗ[ℂ] Tensor ℂ :=
   I • ((unitCurl n).comp (dirProject n))
 
 /-- Positive-energy Fourier profile from the paper's E/B smearing formula.
