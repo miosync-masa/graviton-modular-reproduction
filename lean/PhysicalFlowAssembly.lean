@@ -21,7 +21,7 @@ local instance (priority := 2000) physicalInner : InnerProductSpace ℂ Physical
   physicalFourierSubmodule.innerProductSpace
 local instance (priority := 2000) physicalRealNormed : NormedSpace ℝ PhysicalFourierSpace := inferInstance
 
-private abbrev physicalSelfAdjoint (A : PhysicalFourierSpace →ₗ.[ℂ] PhysicalFourierSpace) : Prop :=
+abbrev physicalSelfAdjoint (A : PhysicalFourierSpace →ₗ.[ℂ] PhysicalFourierSpace) : Prop :=
   @IsSelfAdjoint _ (@LinearPMap.instStar ℂ PhysicalFourierSpace
     inferInstance inferInstance inferInstance inferInstance) A
 
