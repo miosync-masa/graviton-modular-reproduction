@@ -96,6 +96,31 @@ def finiteLocalizedTestFirst (hR : 0 < R)
   insideE i j := (finiteFirstRaw_compact_inside hR φ false i j).2
   insideB i j := (finiteFirstRaw_compact_inside hR φ true i j).2
 
+theorem finiteLocalizedTestFirst_component_deriv (hR : 0 < R)
+    (φ : LocalTestPair (chartDiamond R)) (i j : Axis) (w : SpacetimeFrequency) :
+    HasDerivAt (fun s => (finiteLocalizedTest hR φ s).e i j w)
+      ((finiteLocalizedTestFirst hR φ).e i j w) 0 ∧
+    HasDerivAt (fun s => (finiteLocalizedTest hR φ s).b i j w)
+      ((finiteLocalizedTestFirst hR φ).b i j w) 0 :=
+  ⟨jointPartial_parameter_hasDerivAt (finiteTestPathComponent_smooth hR φ false i j) 0 w,
+   jointPartial_parameter_hasDerivAt (finiteTestPathComponent_smooth hR φ true i j) 0 w⟩
+
+theorem finiteLocalizedTestFirst_real (hR : 0 < R)
+    (φ : LocalTestPair (chartDiamond R)) : (finiteLocalizedTestFirst hR φ).IsReal := by
+  constructor <;> intro i j w
+  · have h := Complex.imCLM.hasFDerivAt.comp_hasDerivAt 0
+      (finiteLocalizedTestFirst_component_deriv hR φ i j w).1
+    have he : (fun s => Complex.imCLM ((finiteLocalizedTest hR φ s).e i j w)) = fun _ => 0 :=
+      funext fun s => (finiteLocalizedTest_real hR φ s).1 i j w
+    simp only [Function.comp_def, he] at h
+    exact h.unique (hasDerivAt_const 0 (0 : ℝ))
+  · have h := Complex.imCLM.hasFDerivAt.comp_hasDerivAt 0
+      (finiteLocalizedTestFirst_component_deriv hR φ i j w).2
+    have he : (fun s => Complex.imCLM ((finiteLocalizedTest hR φ s).b i j w)) = fun _ => 0 :=
+      funext fun s => (finiteLocalizedTest_real hR φ s).2 i j w
+    simp only [Function.comp_def, he] at h
+    exact h.unique (hasDerivAt_const 0 (0 : ℝ))
+
 theorem finiteLocalizedTest_smearing_hasDerivAt_zero (hR : 0 < R)
     (φ : LocalTestPair (chartDiamond R)) :
     HasDerivAt (fun s =>
