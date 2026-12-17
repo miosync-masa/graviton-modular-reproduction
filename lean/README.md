@@ -173,9 +173,18 @@ Section 5 on the stated TT core.
   and a non-L² witness at infinity from a fundamental pair with
   Wronskian one at its initial point.
 
-The endpoint witness statements are at the ODE level. The abstract
-Weyl criterion and its connection to essential self-adjointness, the
-global angular decomposition and spectral completeness, and the modular
+- `WeylParameter.lean`: a nondegenerate L² pair at one complex spectral
+  parameter transports square integrability to every solution at another
+  parameter. The proof differentiates the variation-of-parameters
+  coefficients and uses an integrating factor with an integrable bound.
+  The zero-energy witnesses then rule out a nondegenerate L² pair at
+  either endpoint for every complex parameter. Initial-data uniqueness
+  converts the zero Wronskian to proportionality to any nonzero L²
+  solution on the corresponding interval.
+
+This verifies Weyl's at-most-one condition at both endpoints at the
+ODE level. Essential self-adjointness of the minimal operator and the
+global closure argument, angular completeness and the modular
 identification are not claimed here.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
