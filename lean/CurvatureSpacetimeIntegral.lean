@@ -44,10 +44,10 @@ def spacetimeFourier (f : SpacetimeSchwartz) : SpacetimeSchwartz :=
     (SchwartzMap.fourierTransformCLM ℂ
       (SchwartzMap.compCLMOfContinuousLinearEquiv ℂ spacetimeCoords f))
 
-private def spatialPhase (ξ x : Space) : ℂ :=
+def spatialPhase (ξ x : Space) : ℂ :=
   exp (((-2 * Real.pi * inner ℝ x ξ : ℝ) : ℂ) * I)
 
-private def temporalPhase (s t : ℝ) : ℂ :=
+def temporalPhase (s t : ℝ) : ℂ :=
   exp (((-2 * Real.pi * t * s : ℝ) : ℂ) * I)
 
 /-- Spatial Fourier integral of a fixed time slice. -/
@@ -76,10 +76,10 @@ theorem spacetimeFourier_product (f : SpacetimeSchwartz) (s : ℝ) (ξ : Space) 
   push_cast
   ring
 
-private theorem norm_spatialPhase (ξ x : Space) : ‖spatialPhase ξ x‖ = 1 := by
+theorem norm_spatialPhase (ξ x : Space) : ‖spatialPhase ξ x‖ = 1 := by
   simp [spatialPhase, norm_exp]
 
-private theorem norm_temporalPhase (s t : ℝ) : ‖temporalPhase s t‖ = 1 := by
+theorem norm_temporalPhase (s t : ℝ) : ‖temporalPhase s t‖ = 1 := by
   simp [temporalPhase, norm_exp]
 
 private theorem spacetime_kernel_integrable (f : SpacetimeSchwartz) (s : ℝ) (ξ : Space) :
