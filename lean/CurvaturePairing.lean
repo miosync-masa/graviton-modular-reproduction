@@ -102,7 +102,7 @@ implies the classical symmetric E/B system in the diamond coordinates. -/
 theorem system_of_chart_weak {R : ℝ} {E B : CurvatureEnergy.Field}
     (he : ContDiff ℝ 1 (Function.uncurry E)) (hb : ContDiff ℝ 1 (Function.uncurry B))
     (hEs : ∀ t p i j, E t p i j = E t p j i) (hBs : ∀ t p i j, B t p i j = B t p j i)
-    (hweak : ∀ φ : LocalTestPair (chartDiamond R),
+    (hweak : ∀ φ : LocalTestPair (chartDiamond R), φ.IsReal →
       (chartSmear φ.e φ.b (chartResidualE (realChart E) (realChart B))
         (chartResidualB (realChart E) (realChart B))).re = 0)
     {q : Event} (hq : q ∈ diamond R) : Nonempty (SymmetricSystemAt E B q.1 q.2) := by
@@ -184,7 +184,7 @@ theorem local_generator_pairing {H : Type*} [NormedAddCommGroup H] [InnerProduct
     (embed : H →ₗᵢ[ℂ] FourierTensorL2)
     (v : LocalTestPair (chartDiamond R) → S.domain)
     (hv : ∀ φ, embed (v φ : H) = φ.vector)
-    (hspan : Submodule.span ℂ (Set.range v) = ⊤)
+    (hspan : Submodule.span ℂ (v '' {φ | φ.IsReal}) = ⊤)
     (T : ℝ → LocalTestPair (chartDiamond R) → LocalTestPair (chartDiamond R))
     (dT : LocalTestPair (chartDiamond R) → LocalTestPair (chartDiamond R))
     (U : ℝ → H →ₗ[ℂ] H)
@@ -192,11 +192,12 @@ theorem local_generator_pairing {H : Type*} [NormedAddCommGroup H] [InnerProduct
     (hgen : ∀ φ, HasDerivAt (fun s => U s (v φ : H)) (I • S (v φ)) 0)
     (hdiff : ∀ φ, HasDerivAt (fun s => (v (T s φ) : H)) (v (dT φ) : H) 0)
     (C : A.domain → ComparisonFields R)
-    (hInput : ∀ φ u, (chartSmear φ.e φ.b (realChart (C u).E) (realChart (C u).B)).re =
+    (hReal : ∀ φ, φ.IsReal → (dT φ).IsReal)
+    (hInput : ∀ φ u, φ.IsReal → (chartSmear φ.e φ.b (realChart (C u).E) (realChart (C u).B)).re =
       (inner ℂ (v φ : H) (u : H)).re)
-    (hOutput : ∀ φ u, (chartSmear φ.e φ.b (realChart (C u).FE) (realChart (C u).FB)).re =
+    (hOutput : ∀ φ u, φ.IsReal → (chartSmear φ.e φ.b (realChart (C u).FE) (realChart (C u).FB)).re =
       (inner ℂ (v φ : H) ((-I) • A u)).re)
-    (hDual : ∀ φ u,
+    (hDual : ∀ φ u, φ.IsReal →
       chartSmear φ.e φ.b (realChart (C u).VE) (realChart (C u).VB) =
       chartSmear (dT φ).e (dT φ).b (realChart (C u).E) (realChart (C u).B)) :
     S.IsFormalAdjoint A := by
@@ -209,10 +210,10 @@ theorem local_generator_pairing {H : Type*} [NormedAddCommGroup H] [InnerProduct
     have he := hdiff φ
     simp_rw [hcov] at he
     exact he.unique (hgen φ)
-  apply Graviton.LocalPairing.formalAdjoint_of_real_pairing_on_generators S A (Set.range v) hspan
-  rintro _ ⟨φ,rfl⟩ u
+  apply Graviton.LocalPairing.formalAdjoint_of_real_pairing_on_generators S A (v '' {φ | φ.IsReal}) hspan
+  rintro _ ⟨φ,hφ,rfl⟩ u
   let F := C u
-  have hWeak (ψ : LocalTestPair (chartDiamond R)) :
+  have hWeak (ψ : LocalTestPair (chartDiamond R)) (hψ : ψ.IsReal) :
       (chartSmear ψ.e ψ.b (chartResidualE (realChart F.VE) (realChart F.VB))
         (chartResidualB (realChart F.VE) (realChart F.VB))).re = 0 := by
     have hsE (w : SpacetimeFrequency) (i j : Axis) :
@@ -224,7 +225,7 @@ theorem local_generator_pairing {H : Type*} [NormedAddCommGroup H] [InnerProduct
     rw [freeTranspose_chartSmear ψ.e ψ.b ψ.compactE ψ.compactB ψ.symE ψ.symB
       _ _ (realChart_C1 F.cVE) (realChart_C1 F.cVB) hsE hsB]
     change (chartSmear ψ.transpose.e ψ.transpose.b (realChart F.VE) (realChart F.VB)).re = 0
-    rw [hDual ψ.transpose u, hInput (dT ψ.transpose) u]
+    rw [hDual ψ.transpose u hψ.transpose, hInput (dT ψ.transpose) u (hReal _ hψ.transpose)]
     have hz := Graviton.LocalPairing.differentiated_null_test V LocalTestPair.transpose
       T U (fun ψ => V (dT ψ)) hn hcov hdiff ψ
     change (inner ℂ (V (dT ψ.transpose)) (u : H)).re = 0
@@ -240,7 +241,7 @@ theorem local_generator_pairing {H : Type*} [NormedAddCommGroup H] [InnerProduct
       obtain ⟨he,hb⟩ := hCompare (eventCoords w) hw
       exact ⟨funext fun i => funext fun j => congrArg Complex.ofReal (congrFun (congrFun he i) j),
         funext fun i => funext fun j => congrArg Complex.ofReal (congrFun (congrFun hb i) j)⟩)
-  rw [← hgen' φ, ← hInput (dT φ) u, ← hDual φ u, ← hOutput φ u]
+  rw [← hgen' φ, ← hInput (dT φ) u (hReal _ hφ), ← hDual φ u hφ, ← hOutput φ u hφ]
   exact congrArg Complex.re hSm
 
 #print axioms local_generator_pairing

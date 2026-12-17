@@ -139,10 +139,18 @@ identifies the ambient Fourier L² inner product componentwise and
 uses Fubini with an integrable product majorant. The same result
 applies to the Fourier-core velocity -i k_R u.
 
-To instantiate the local pairing theorem, the remaining inputs
-are the geometric conformal test action and its transposition, the
-physical Hilbert realization, and the identification of the smooth
-free comparison evolution and its initial values with the inverse-
-cone fields. The pairing result itself does not assume a conformal
-generator domain for annular vectors. Nor does it assert density of
-TT data in the full nine-component Fourier sum.
+The inverse-cone fields are jointly C¹ and obey the actual E/B
+curl equations (`FreeFieldEvolution.lean`). Fourier inversion recovers
+the canonical curvatures at time zero (`FreeFieldInitial.lean`).
+The ambient Fourier space contains the Hilbert completion of the
+annular TT core; actual symmetric smears and their graph limits
+are in that closed subspace (`PhysicalFourierSpace.lean`).
+
+`PhysicalLocalPairing.lean` connects this realization to the local
+comparison, with the free equation, its slice identification and the
+two smearing inner products supplied by the preceding theorems.
+The geometric variation and real test action, their transposition
+and covariance, and the corresponding generator/domain inputs are
+not constructed by this step. In particular the final equality of
+closed operators and the identification with Hislop's realization
+are not asserted by the Fourier-space construction alone.

@@ -311,8 +311,18 @@ weak equation using tensor integration by parts, and
 the physical test covariance, transpose, and smearing representation.
 `FreeFieldPairing.lean` proves the free-wave real smearing
 representation in the ambient Fourier L² space on the annular TT core,
-including the canonical velocity. The geometric conformal action and
-the physical Hilbert realization remain separate inputs.
+including the canonical velocity. `FreeFieldEvolution.lean` proves
+joint C¹ regularity and the actual E/B curl equations by dominated
+differentiation. `FreeFieldInitial.lean` identifies the time-zero
+fields with the canonical electric and magnetic curvatures.
+`PhysicalFourierSpace.lean` completes the annular TT Fourier core
+inside the ambient L² space and places symmetric smears and their
+graph limits in that completion. `PhysicalLocalPairing.lean` uses
+these results to specialize the local formal-adjoint step to the
+concrete Hilbert space. Its test-flow, covariance, localized
+generator-domain, and geometric transposition inputs remain explicit.
+Only real tests are used for the real smearing identities; complex
+linearity is used at the generator-span step.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
