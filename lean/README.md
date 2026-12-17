@@ -305,9 +305,11 @@ the concrete canonical velocity against the slice coefficients.
 `FreeNullCone.lean` gives the angular projection identity and the
 projected symbol cancellation. `FreeNullTest.lean` proves the
 actual spacetime equation-transpose test has zero smear, and
-preserves symmetry and support. The geometric test-action and
-inner-product identifications remain explicit inputs; the concrete
-generator identity is not yet claimed.
+preserves symmetry and support. `CurvatureTestTranspose.lean` derives the
+weak equation using tensor integration by parts, and
+`CurvaturePairing.lean` proves the local formal-adjoint relation from
+the physical test covariance, transpose, and smearing representation.
+The geometric and one-particle realization inputs are explicit.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
