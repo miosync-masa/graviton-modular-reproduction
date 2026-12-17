@@ -1,7 +1,8 @@
-# Section 5 formalization
+# Formalization on the Schwartz TT core
 
 This directory formalizes Lemma 5.1 (equations 5.2–5.5), Proposition 5.2,
-and Lemma 5.3 on the compact-frequency Schwartz TT core. The Lean toolchain is fixed by
+and Lemma 5.3 on the compact-frequency Schwartz TT core, and starts the
+one-particle operator calculation in Lemma 6.1. The Lean toolchain is fixed by
 `lean-toolchain`; the Mathlib revision is fixed by `lakefile.toml` and
 `lake-manifest.json`.
 
@@ -115,8 +116,23 @@ lake build
   and domain as Proposition 5.2.
 
 This completes the classical quadratic Hamiltonian construction of
-Section 5 on the stated TT core. The self-adjointness and modular
-conclusions are separate and are not claimed here.
+Section 5 on the stated TT core.
+
+- `OneParticleFourier.lean`: verifies the Fourier formula for the lapse
+  and the componentwise weighted Laplacian, using physical momentum
+  `k = 2πξ` relative to Mathlib Fourier frequency `ξ`.
+- `RadialMultiplier.lean`: constructs the powers `D^a` on the same
+  annular Schwartz core, proves their composition law and the
+  three-dimensional radial product rule, and proves `D N D = L_N + 1/R`.
+- `OneParticleCore.lean`: realizes the projected `k_R` of Lemma 6.1,
+  proves that it preserves TT data, is symmetric for the real L² pairing
+  on the complexified core, and gives the velocity `−i k_R u` in the
+  paper's complex coordinate. The two diagonal energy contributions
+  agree with the quadratic Hamiltonian with its original normalization.
+
+The cancellation of the mixed terms in the complex-coordinate energy
+(on real initial data), essential self-adjointness, and the modular
+identification are not claimed here.
 
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
