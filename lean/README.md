@@ -223,5 +223,24 @@ cyclicity on the chosen invariant core, and the physical Fourier-cutoff
 bounds must be supplied separately. The shortcut does not use the
 radial endpoint analysis or angular spectral completeness.
 
+## Fourier cutoff for the invariant-flow route
+
+`FourierCutoff.lean` constructs explicit two-scale smooth annular cutoffs
+and puts punctured-smooth Fourier profiles into the same compact-frequency
+Schwartz core. The construction preserves TT. The exact Cartesian product
+rule is checked for the weighted operator and for the actual projected
+`kCore`; no angular harmonic decomposition is used. Off the origin the
+cutoffs eventually equal one on a neighborhood, so the Fourier image of
+each approximant eventually equals the uncut differential expression at
+that point.
+
+The cutoff approximants converge componentwise in Fourier L². For the
+images, a separate theorem makes the remaining analytic input explicit:
+an L² uncut image and an L² majorant of the cutoff error imply L² image
+convergence. The pointwise identity does not prove those bounds for the
+physical curvature vectors, or identify the image with the conformal
+generator. [The accompanying analytic estimate](FourierCutoffEstimate.md)
+derives a majorant, conditional on the polar-profile derivative bounds.
+
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
