@@ -324,5 +324,14 @@ generator-domain, and geometric transposition inputs remain explicit.
 Only real tests are used for the real smearing identities; complex
 linearity is used at the generator-span step.
 
+## One-particle modular identification
+
+`ModularIdentification.lean` compares the two generators by differentiating
+the conserved inner product on their two domains. Combined with the
+concrete finite-Weyl closure, it identifies the annular closure with the
+normalized one-particle modular logarithm, given the explicit §3
+representation and spectral inputs. [The scope and convention notes](ModularIdentification.md)
+separate the Lean theorem from the external net and Fock results.
+
 `lake build` was tested with Lean 4.24.0. The inspected theorems depend only
 on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
