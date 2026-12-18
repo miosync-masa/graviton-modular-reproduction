@@ -50,14 +50,43 @@ and ends with `9 scripts completed`. It stops with an error if a check fails.
 | Proposition 9.3, Appendix B | `independent/verify_proof_steps.py` | The coefficients `-30 c₁` and `-c₂(60β+6-120ν)`, derived from the TT symbol. |
 | Figures 2 and 3 | `figures/make_figures.py` | Draws both figures. Figure 2 shows analytic leading terms; Figure 3 uses the samples of Appendix C. |
 
-The following arguments are analytic in the manuscript and are not checked by
-code: essential self-adjointness (the limit-point argument of Proposition 6.2),
-the identification with the conformal generator (Proposition 6.4), and the error
-estimates of Lemma 9.2. Hislop's modular theorem (Theorem 3.4) is cited as input.
+The table above describes the Python checks. The Lean development below gives a
+separate, computer-checked route to the one-particle result. It does not
+formalize the manuscript's full angular limit-point proof, the Schwartz
+extension argument of Proposition 6.4, or the estimates of Lemma 9.2.
 
 The last digits of the dual residual depend on the numerical environment.
 `verify_weyl_flow.py` in the top folder is the same file as the one in
 `experiments/`; `figures/make_figures.py` imports it.
+
+## Lean formalization
+
+The Lean 4 development in [`lean/`](lean/) checks the TT Hamiltonian
+and Weyl-flow identities of §5 and a shorter route to the one-particle
+operator identification of §6. On the annular TT Schwartz core it constructs
+the self-adjoint closure of the concrete operator. With the §3 representation
+inputs, the closure equals the normalized one-particle modular logarithm,
+`−log(Δ₁)/(2π)`. The closure argument does not invoke Stone's theorem or an
+angular limit-point classification.
+
+With [elan](https://github.com/leanprover/elan) installed, run from the repository root:
+
+```sh
+cd lean
+lake exe cache get
+lake build
+```
+
+The toolchain and Mathlib revision are pinned. Verified with Lean 4.24.0:
+2,827 build jobs, no `sorry`, and only `propext`, `Classical.choice`, and
+`Quot.sound` in the final theorem's axiom report.
+
+See the [Lean guide](lean/README.md) and
+[modular identification notes](lean/ModularIdentification.md) for the exact
+scope. Hislop's modular theorem, the physical local-net representation and
+its covariance and density, and the modular logarithm's spectral derivative
+are external inputs. The full Fock-space identification and §§7–9 are outside
+this formalization.
 
 ## Supplementary and archived scripts
 
