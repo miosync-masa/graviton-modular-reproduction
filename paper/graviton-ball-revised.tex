@@ -532,13 +532,18 @@ This is the ordinary change of variables $y=F_s x$ in the field pairing. In part
  \|v_{\Phi_\epsilon}-v_\phi\|
  \le \sup_{|t|\le\epsilon}\|(e^{itD}-1)v_\phi\|\longrightarrow0.
 \]
-In \eqref{eq:flow-all-times} the time derivatives have already been eliminated by the free equations; transpose only in space. There is no derivative of $\chi_\epsilon$. Using $\partial_i a_i=-3/R$, the transpose of $a\cdot\nabla-3/R$ is $-a\cdot\nabla$, and therefore
+The derivative $\Phi_\epsilon'$ of \eqref{eq:finite-transpose} includes the term $-\partial_t(\xi^0\Phi_\epsilon)$. To estimate its smeared vector, replace the field derivative $\partial_t(\E,\B)$ by $\mathcal J(\E,\B)$ before transposing, as in \eqref{eq:flow-all-times}. Denote the resulting spatially transposed test by $\Psi_\epsilon$. The unreduced field variation differs from \eqref{eq:flow-all-times} by $\xi^0(\partial_t-\mathcal J)(\E,\B)$, so that
 \[
- \Phi_\epsilon'(t)=\chi_\epsilon(t)(\phi'+t B_1\phi+t^2B_2\phi),\qquad
+ \Phi_\epsilon'-\Psi_\epsilon
+ =(\partial_t-\mathcal J)^{\mathsf T}(\xi^0\Phi_\epsilon).
+\]
+Here the transpose is taken in spacetime; the right-hand side smears to zero by the free field equations, with no boundary terms since $\xi^0\Phi_\epsilon$ is compactly supported. Thus $ik_1v_{\Phi_\epsilon}=v_{\Phi_\epsilon'}=v_{\Psi_\epsilon}$. Only $\Psi_\epsilon$, not $\Phi_\epsilon'$, has no time derivative of $\chi_\epsilon$. Using $\partial_i a_i=-3/R$ in the spatial transpose gives
+\[
+ \Psi_\epsilon(t)=\chi_\epsilon(t)(\phi'+t B_1\phi+t^2B_2\phi),\qquad
  B_1\phi=-a\cdot\nabla\phi,\qquad
  B_2\phi=\tfrac1{2R}(\curl_{\rm sym}g,-\curl_{\rm sym}f).
 \]
-For fixed $\phi$, the norm of the difference $v_{\Phi_\epsilon'}-v_{\phi'}$ is at most
+For fixed $\phi$, the norm of the difference $v_{\Psi_\epsilon}-v_{\phi'}$ is at most
 \[
  \sup_{|t|\le\epsilon}\|(e^{itD}-1)v_{\phi'}\|
  +\epsilon\|v_{B_1\phi}\|+\epsilon^2\|v_{B_2\phi}\|.
@@ -689,7 +694,7 @@ with $\dot\E^{\,\mathrm{Ein}}$ given by \eqref{eq:einflow}.
 The right-hand side is well defined, since all smeared fields in \eqref{eq:einflow} correspond to vectors in $\mathcal H$ by \eqref{eq:vectors}.
 
 \begin{corollary}[Separated curvature test]\label{th:fail}
-Fix a unit vector $n$ and $p=Rn$. Let $f_d$ and $g_d$ be real, smooth, radial probes with unit integral, centered at $p-s_-n$ and $p+s_+n$ with $0<s_-<R$, $s_+>0$ and $s_-+s_+=d$, and with supports strictly inside and strictly outside the sphere, respectively. Write $\E_{nn}=n_in_j\E_{ij}$. Then
+Fix a unit vector $n$ and $p=Rn$. Let $f_d$ and $g_d$ be real, smooth, radial probes with unit integral, centered at $p-s_-n$ and $p+s_+n$ with $0<s_-<R$, $s_+>0$ and $s_-+s_+=d$. Assume that the supports are contained in balls about their respective centers of radii $\rho_-<s_-$ and $\rho_+<s_+$. These balls lie strictly inside and strictly outside the sphere, respectively, and are disjoint since $\rho_-+\rho_+<d$. Write $\E_{nn}=n_in_j\E_{ij}$. Then
 \begin{equation}
  [\dot{\E}^{\,\mathrm{Ein}}_{nn}(f_d),\E_{nn}(g_d)]
     =-\frac{24 iG\hbar}{R d^5} .
@@ -698,6 +703,8 @@ Fix a unit vector $n$ and $p=Rn$. Let $f_d$ and $g_d$ be real, smooth, radial pr
 Consequently no family $(\alpha_s)$ with the Einstein tangent preserves $\A(\D_R)$ for all small $s$. In particular, a modular group of $\A(\D_R)$ acting on Weyl operators as in Definition~\ref{def:tangent} cannot have the Einstein tangent.
 \end{corollary}
 \begin{proof}
+For these sharp-time probes, use the time mollifiers of Proposition~\ref{pr:ident} with width less than the spatial distance of the support from the sphere. The resulting spacetime tests are supported in $\D_R$ or in its spacelike complement, respectively. Their vectors converge in one-particle norm to the sharp-time vectors, so the Weyl operators converge strongly and belong to the respective local von Neumann algebras in the limit. This applies also to local spatial derivatives smeared by transposition, which does not enlarge the support.
+
 \emph{Reduction to one term.} The terms $N\curl\B+2a\times\B$ in \eqref{eq:einflow}, smeared with $f_d$, are curvatures smeared with tests supported in $\operatorname{supp}f_d$. They commute with $\E_{nn}(g_d)$ by locality. Only $R^{-1}[P_{nn}(f_d),\E_{nn}(g_d)]$ remains.
 
 \emph{The kernel.} Choose coordinates with $n=e_1$. From $[P,h]=-i\hbar\kappa^{-1}\Pi$ and $\E=\tfrac12D^2h$,
@@ -828,10 +835,10 @@ Our statements concern free radiation at quadratic order on a flat ball. Interac
 
 \paragraph{Author contributions.} Masamichi Iizumi: Conceptualization, Methodology, Formal analysis, Software, Validation, Writing -- original draft, Writing -- review and editing.
 
-\paragraph{Use of AI tools.} Claude Opus 5.5 (Anthropic) and GPT-6 Sol (OpenAI) assisted with literature search and synthesis, with proposing and checking derivation steps, with symbolic and numerical cross-checks, with writing the code in the reproduction repository, and with drafting and editing the text. DeepReview was used for a pre-submission review of an earlier version of the manuscript. The author defined the research question and the overall approach and directed each task. AI-proposed derivations were cross-checked between the two assistants and by independent symbolic and numerical scripts, which are included in the public repository; the numerical results were reproduced with these scripts, and bibliographic data were checked against the original publications and INSPIRE. The author reviewed all derivations, code and text, and takes full responsibility for the content.
+\paragraph{Use of AI tools.} Claude Opus 5.5 (Anthropic) and GPT-6 Sol (OpenAI) assisted with literature search and synthesis, with proposing and checking derivation steps, with symbolic and numerical cross-checks, with writing the numerical and symbolic code in the reproduction repository, with checking the Lean development and suggesting proof steps for it, including the source code of several lemmas, and with drafting and editing the text. DeepReview was used for a pre-submission review of an earlier version of the manuscript. The author defined the research question and the overall approach and directed each task. AI-proposed derivations were cross-checked between the two assistants and by independent symbolic and numerical scripts, which are included in the public repository; the numerical results were reproduced with these scripts, and bibliographic data were checked against the original publications and INSPIRE. The author reviewed all derivations, code and text, and takes full responsibility for the content.
 
 \paragraph{Data availability.}
-The numerical code, figure sources and Lean development are openly available in the repository\\ \url{https://github.com/miosync-masa/graviton-modular-reproduction}\\ and archived at \href{https://doi.org/10.5281/zenodo.25309282}{doi:10.5281/zenodo.25309282}. It contains the NumPy script for the 64-sample Weyl test of Appendix~\ref{sec:numerical}, the script that generates Figures~\ref{fig:comm} and \ref{fig:weyl}, and symbolic and numerical checks of Lemma~\ref{lem:key}, Proposition~\ref{pr:ham}, Lemma~\ref{lem:curlid}, the radial reduction in Proposition~\ref{pr:esa}, Proposition~\ref{pr:fixed}, Corollary~\ref{th:fail}, Lemma~\ref{lem:angular} and the integrals of Appendix~\ref{app:jets}. The folder \texttt{lean} contains the Lean development described at the end of Section~\ref{sec:operator}.
+The numerical code, figure sources and Lean development are openly available in the repository\\ \url{https://github.com/miosync-masa/graviton-modular-reproduction}\\ and archived at \href{https://doi.org/10.5281/zenodo.25309282}{doi:10.5281/zenodo.25309282} \cite{code}. It contains the NumPy script for the 64-sample Weyl test of Appendix~\ref{sec:numerical}, the script that generates Figures~\ref{fig:comm} and \ref{fig:weyl}, and symbolic and numerical checks of Lemma~\ref{lem:key}, Proposition~\ref{pr:ham}, Lemma~\ref{lem:curlid}, the radial reduction in Proposition~\ref{pr:esa}, Proposition~\ref{pr:fixed}, Corollary~\ref{th:fail}, Lemma~\ref{lem:angular} and the integrals of Appendix~\ref{app:jets}. The folder \texttt{lean} contains the Lean development described at the end of Section~\ref{sec:operator}.
 
 \appendix
 \section{The angular operator on TT tensors}\label{app:angular}
@@ -977,5 +984,6 @@ where $\|\cdot\|_{\max}$ is the largest absolute value of all components. Figure
 \bibitem{rs} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness}, Academic Press (1975), Sec.~X.1.
 \bibitem{wy} T. T. Wu and C. N. Yang, \emph{Dirac monopole without strings: monopole harmonics}, Nucl. Phys. B \textbf{107}, 365--380 (1976).
 \bibitem{goldberg} J. N. Goldberg, A. J. Macfarlane, E. T. Newman, F. Rohrlich and E. C. G. Sudarshan, \emph{Spin-$s$ spherical harmonics and $\eth$}, J. Math. Phys. \textbf{8}, 2155--2161 (1967).
+\bibitem{code} M. Iizumi, \emph{graviton-modular-reproduction: numerical checks and Lean development} (2026), Zenodo, \href{https://doi.org/10.5281/zenodo.25309282}{doi:10.5281/zenodo.25309282}.
 \end{thebibliography}
 \end{document}
